@@ -196,8 +196,6 @@ h1 em, h2 em { color: var(--blue); font-style: normal; }
 .clear-cart { display: block; margin: 0 0 14px auto; padding: 0; border: 0; background: none; color: #777b83; font-size: var(--type-xs); text-decoration: underline; cursor: pointer; }
 .subtotal-line { display: flex; justify-content: space-between; font-size: var(--type-sm); }
 .drawer-footer > p { margin: 7px 0 15px; color: #858992; font-size: var(--type-xs); }
-.checkout-placeholder { width: 100%; min-height: 45px; font-size: var(--type-sm); }
-.checkout-placeholder:disabled { background: #b4c9ed; cursor: not-allowed; }
 .cart-empty { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .cart-empty.is-visible { display: flex; }
 .drawer-footer.is-empty { display: none; }

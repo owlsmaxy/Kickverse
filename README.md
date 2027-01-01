@@ -47,3 +47,40 @@ The app only uses the public key in `config.js`. Supabase RLS remains the author
 The storefront bag now opens a complete checkout form for name, phone, county, delivery address and notes. Available counties and fees are loaded from Supabase. Submitting calls `place_order`, which validates stock and county availability, calculates prices and delivery from database rows, and creates the order and order items atomically.
 
 After Supabase saves the order, the browser opens WhatsApp with the item sizes, colours, quantities, delivery fee and total. The local bag is cleared only after the database call succeeds. Stock is not reduced at checkout; it is reduced by `admin_update_order_status` when an admin confirms the order.
+
+## Stage 5 — Testing and deployment
+
+### Before production
+
+1. Run `supabase/schema.sql`, then `supabase/seed.sql` in the Supabase SQL Editor.
+2. Confirm the project URL and publishable key in `config.js`.
+3. Turn off public email sign-ups.
+4. Create the first admin account in Authentication, then run `supabase/first_admin.sql` with that account's UUID.
+5. Review the seed delivery fees and WhatsApp number. Replace the starter data where needed.
+6. Test in a private/incognito browser while signed out:
+   - the storefront loads live products
+   - a sold-out size cannot be selected
+   - cart quantity cannot exceed stock
+   - checkout loads all available counties
+   - delivery and total update correctly
+   - direct attempts to change products or stock are denied
+7. Test in a normal browser while signed in as the admin:
+   - sign-in is accepted only for the allowlisted account
+   - product, photo, variant and stock changes save
+   - CSV preview rejects invalid rows
+   - order status changes work
+   - confirming an order deducts stock
+   - cancelling a confirmed or processing order restores stock
+   - county, WhatsApp and opening-hour changes persist
+
+### Browser smoke test
+
+Open the site through VS Code Live Server, not by double-clicking the HTML files. Check the desktop and mobile layouts, then add a pair to the bag and open checkout. A live database test should place a real test order, open WhatsApp, and leave it visible for the admin in the Orders view.
+
+If a live request returns `401` or `404`, stop before deployment and verify that the SQL files were run, the public key belongs to this project, RLS policies are active, and the project Data API is enabled.
+
+### Deploy
+
+KICKVERSE is a static HTML/CSS/JavaScript site. Deploy `index.html`, `styles.css`, `app.js`, `admin.html`, `admin.css`, `admin.js`, and `config.js` to any static host. Add the production domain to Supabase Authentication redirects where sign-in is required.
+
+Do not upload a `.env`, `.env.local`, `DATABASE_URL`, service-role key, or secret file. The repository ignores local environment files, but `config.js` must contain only the public project URL and publishable key.
