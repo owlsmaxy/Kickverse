@@ -135,8 +135,6 @@ let checkoutWhatsApp = "254142914469";
 let supabaseClient = null;
 let checkoutOpensAt = "09:00";
 let checkoutClosesAt = "21:00";
-let heroSlides = [];
-let heroProductIndex = 0;
 let areAllBrandsShown = false;
 
 const popularBrandNames = ["Nike", "Adidas", "Jordan", "Puma", "New Balance", "Vans", "Converse", "ASICS"];
@@ -334,6 +332,10 @@ function updateContactDetails() {
   document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
     link.href = `https://wa.me/${checkoutWhatsApp}`;
   });
+  document.querySelectorAll("[data-track-order-link]").forEach(link => {
+    const message = "Hi KICKVERSE, I'd like to track my order. My order number is: ";
+    link.href = `https://wa.me/${checkoutWhatsApp}?text=${encodeURIComponent(message)}`;
+  });
   document.querySelectorAll("[data-contact-phone]").forEach(link => {
     link.textContent = phone;
     link.href = `tel:${phone}`;
@@ -401,48 +403,47 @@ function closeCheckout() {
   elements.drawer.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function categoryIcon(category) {
-  const normalized = String(category).toLowerCase();
-  if (normalized.includes("sneaker")) return "👟";
-  if (normalized.includes("boot")) return "🥾";
-  if (normalized.includes("heel")) return "👠";
-  if (normalized.includes("sandal")) return "🩴";
-  if (normalized.includes("official") || normalized.includes("formal")) return "👞";
-  if (normalized.includes("sport")) return "🏃";
-  return "◈";
-}
-
 function renderCatalogHighlights() {
   const featured = products.slice(0, 6);
   const categoriesContainer = document.querySelector("#categoryCards");
+  const categoryFilters = document.querySelector("#categoryFilterPills");
   const navCategories = document.querySelector("#navCategoryLinks");
   const featuredTrack = document.querySelector("#featuredTrack");
   const categoryNames = [...new Set(products.map(product => product.category))].sort();
   const discounts = products.filter(product => product.discountPrice && product.discountPrice < product.price);
-  heroSlides = [
-    { name: "Featured sneaker", brand: "KICKVERSE", heroAsset: "images/hero-shoe.png" },
-    ...products.filter(product => product.photos[0])
-  ];
-  showHeroSlide(0);
   renderBrandCards();
 
   categoriesContainer.innerHTML = categoryNames.length ? categoryNames.map(category => {
     const count = products.filter(product => product.category === category).length;
+    const categoryProduct = products.find(product =>
+      product.category === category && Array.isArray(product.photos) && product.photos[0]
+    );
+    const categoryImage = categoryProduct ? safeImageUrl(categoryProduct.photos[0]) : "images/kickverse-hero.jpg";
     return `<button class="category-card" type="button" data-category-choice="${escapeHtml(category)}">
-      <span class="category-icon" aria-hidden="true">${categoryIcon(category)}</span>
+      <span class="category-icon" aria-hidden="true"><img src="${escapeHtml(categoryImage)}" alt="" loading="lazy" decoding="async"></span>
       <span><strong>${escapeHtml(category)}</strong><small>${count} ${count === 1 ? "style" : "styles"}</small></span>
       <span class="category-arrow" aria-hidden="true">↗</span>
     </button>`;
   }).join("") : '<p class="catalog-loading">Categories will appear when products are available.</p>';
+  categoriesContainer.querySelectorAll(".category-icon img").forEach(image => {
+    image.addEventListener("error", () => {
+      image.src = "images/kickverse-hero.jpg";
+    }, { once: true });
+  });
 
   navCategories.innerHTML = '<a href="#shop">Shop all</a>' + categoryNames.map(category =>
     `<a href="#shop" data-category-choice="${escapeHtml(category)}">${escapeHtml(category)}</a>`
   ).join("");
+  categoryFilters.innerHTML = [
+    '<button class="filter-pill is-active" type="button" data-category-filter="" aria-pressed="true">All shoes</button>',
+    ...categoryNames.map(category =>
+      `<button class="filter-pill" type="button" data-category-filter="${escapeHtml(category)}" aria-pressed="false">${escapeHtml(category)}</button>`
+    )
+  ].join("");
 
   if (featured.length) {
-    const repeated = [...featured, ...featured];
-    featuredTrack.innerHTML = repeated.map((product, index) => `
-      <button class="featured-item" type="button" data-product="${escapeHtml(product.id)}" ${index >= featured.length ? 'aria-hidden="true" tabindex="-1"' : ""}>
+    featuredTrack.innerHTML = featured.map(product => `
+      <button class="featured-item" type="button" data-product="${escapeHtml(product.id)}">
         <img src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="" loading="lazy">
         <span class="featured-item-info"><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.brand)}</small></span>
         <span class="featured-item-price">${formatPrice(productPrice(product))}</span>
@@ -475,33 +476,6 @@ function renderBrandCards() {
   document.querySelector("#brandCards").innerHTML = brands.map(name =>
     `<button class="brand-card" type="button" data-brand-choice="${escapeHtml(name)}" aria-pressed="false"><span>${escapeHtml(name)}</span></button>`
   ).join("");
-}
-
-function showHeroSlide(index) {
-  const image = document.querySelector("#heroProductImage");
-  heroProductIndex = (index + heroSlides.length) % heroSlides.length;
-  const product = heroSlides[heroProductIndex];
-  const placeholder = document.querySelector("#heroShoePlaceholder");
-  const source = product.heroAsset || safeImageUrl(product.photos[0]);
-  image.hidden = true;
-  placeholder.hidden = false;
-  image.onload = () => {
-    image.hidden = false;
-    placeholder.hidden = true;
-  };
-  image.onerror = () => {
-    image.hidden = true;
-    placeholder.hidden = false;
-  };
-  image.src = source;
-  if (image.complete) {
-    if (image.naturalWidth > 0) image.onload();
-    else image.onerror();
-  }
-  image.alt = `${product.name} by ${product.brand}`;
-  document.querySelector("#heroProductCaption").textContent = `${product.brand} / ${product.name}`.toUpperCase();
-  document.querySelector("#heroSlideCount").textContent =
-    `${String(heroProductIndex + 1).padStart(2, "0")} / ${String(heroSlides.length).padStart(2, "0")}`;
 }
 
 function setImageFallback(image) {
@@ -586,6 +560,11 @@ function renderProducts() {
     const selected = card.dataset.brandChoice.toLowerCase() === selectedBrand.toLowerCase();
     card.classList.toggle("is-selected", selected);
     card.setAttribute("aria-pressed", String(selected));
+  });
+  document.querySelectorAll("[data-category-filter]").forEach(button => {
+    const selected = button.dataset.categoryFilter === elements.category.value;
+    button.classList.toggle("is-active", selected);
+    button.setAttribute("aria-pressed", String(selected));
   });
   elements.grid.replaceChildren(...visible.map(renderProductCard));
   elements.emptyState.hidden = visible.length > 0;
@@ -919,8 +898,6 @@ async function init() {
     showAllBrands();
     document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  document.querySelector("#heroPrev").addEventListener("click", () => showHeroSlide(heroProductIndex - 1));
-  document.querySelector("#heroNext").addEventListener("click", () => showHeroSlide(heroProductIndex + 1));
   document.querySelector("#dismissDeliveryNotice").addEventListener("click", () => {
     document.querySelector("#deliveryNotice").hidden = true;
   });
@@ -935,6 +912,16 @@ async function init() {
     activeCollection = "all";
     renderProducts();
     document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.querySelector("#categoryFilterPills").addEventListener("click", event => {
+    const button = event.target.closest("[data-category-filter]");
+    if (!button) return;
+    elements.category.value = button.dataset.categoryFilter;
+    activeCollection = "all";
+    document.querySelectorAll(".collection-tab").forEach(tab => {
+      tab.classList.toggle("is-active", tab.dataset.quickFilter === "all");
+    });
+    renderProducts();
   });
   document.querySelector("#navCategoryLinks").addEventListener("click", event => {
     const categoryLink = event.target.closest("[data-category-choice]");
