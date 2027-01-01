@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="robots" content="noindex,nofollow">
+  <title>KICKVERSE Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a class="brand brand-light" href="index.html">KICK<span>VERSE</span><i>.</i></a>
+    <span class="admin-topbar-label">STORE ADMIN</span>
+    <div class="admin-account" id="adminAccount" hidden>
+      <span id="adminEmail"></span>
+      <button class="admin-logout" id="logoutButton" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-login-card" id="loginView" aria-labelledby="loginTitle">
+      <p class="eyebrow">Authorised access only</p>
+      <h1 id="loginTitle">Sign in to<br><em>KICKVERSE admin.</em></h1>
+      <p class="admin-login-copy">Use the account created for you by the store owner. Admin accounts cannot be registered here.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" autocomplete="username" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <p class="admin-form-message" id="loginMessage" role="status" aria-live="polite"></p>
+        <button class="button button-blue" id="loginButton" type="submit">Sign in securely <span aria-hidden="true">↗</span></button>
+      </form>
+      <a class="back-to-shop" href="index.html">← Back to the shop</a>
+    </section>
+
+    <section class="admin-dashboard" id="dashboardView" hidden>
+      <aside class="admin-sidebar">
+        <p class="sidebar-eyebrow">Workspace</p>
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button type="button" class="admin-nav-button is-active" data-admin-view="catalog"><span>01</span> Catalog</button>
+          <button type="button" class="admin-nav-button" data-admin-view="orders"><span>02</span> Orders</button>
+          <button type="button" class="admin-nav-button" data-admin-view="delivery"><span>03</span> Delivery &amp; settings</button>
+        </nav>
+        <div class="sidebar-note"><span class="status-dot"></span><span>Changes are protected by Supabase RLS.</span></div>
+      </aside>
+
+      <div class="admin-content">
+        <section class="admin-view is-visible" id="catalogView" data-view="catalog">
+          <div class="admin-page-heading">
+            <div><p class="eyebrow">Store inventory</p><h1>Catalog <em>control.</em></h1><p>Keep products, variants and stock up to date.</p></div>
+            <button type="button" class="button button-blue" id="addProductButton">＋ Add product</button>
+          </div>
+          <div class="admin-toolbar">
+            <label class="admin-search" for="catalogSearch"><span aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="Search products or brands"></label>
+            <div class="toolbar-actions">
+              <button type="button" class="button button-soft" id="manageMetaButton">Brands &amp; categories</button>
+              <button type="button" class="button button-soft" id="importCsvButton">Import CSV</button>
+              <button type="button" class="button button-soft" id="exportCsvButton">Export CSV</button>
+            </div>
+          </div>
+          <div class="admin-table-card">
+            <div class="table-caption"><strong id="catalogCount">Loading products…</strong><span>Price and stock are saved in Supabase.</span></div>
+            <div class="table-overflow">
+              <table class="admin-table">
+                <thead><tr><th>Product</th><th>Category / gender</th><th>Price</th><th>Variants / stock</th><th>Visibility</th><th>Actions</th></tr></thead>
+                <tbody id="catalogRows"><tr><td colspan="6" class="table-loading">Loading catalog…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-view" id="ordersView" data-view="orders" hidden>
+          <div class="admin-page-heading">
+            <div><p class="eyebrow">Incoming requests</p><h1>Order <em>desk.</em></h1><p>Review customer requests and confirm stock before fulfilment.</p></div>
+            <button type="button" class="button button-soft" id="refreshOrdersButton">↻ Refresh orders</button>
+          </div>
+          <div class="admin-toolbar">
+            <label class="filter-label" for="orderStatusFilter">Status
+              <select id="orderStatusFilter"><option value="">All statuses</option><option>pending</option><option>confirmed</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select>
+            </label>
+            <span class="orders-note">Stock is deducted by the database when you confirm an order.</span>
+          </div>
+          <div class="admin-table-card">
+            <div class="table-caption"><strong id="ordersCount">Loading orders…</strong><span>Customer details are only available to authorised admins.</span></div>
+            <div class="table-overflow">
+              <table class="admin-table orders-table">
+                <thead><tr><th>Order / placed</th><th>Customer / delivery</th><th>Items</th><th>Totals</th><th>Status</th></tr></thead>
+                <tbody id="orderRows"><tr><td colspan="5" class="table-loading">Loading orders…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-view" id="deliveryView" data-view="delivery" hidden>
+          <div class="admin-page-heading">
+            <div><p class="eyebrow">Store configuration</p><h1>Delivery &amp; <em>settings.</em></h1><p>Set county availability, delivery charges and customer contact details.</p></div>
+          </div>
+          <div class="settings-grid">
+            <section class="settings-card whatsapp-card">
+              <div class="settings-card-heading"><div><p class="eyebrow">Customer handoff</p><h2>WhatsApp number</h2></div><span class="settings-icon">↗</span></div>
+              <form id="whatsappForm" class="settings-form">
+                <label for="whatsappNumber">Number with country code</label>
+                <input id="whatsappNumber" type="tel" inputmode="numeric" placeholder="2547XXXXXXXX" required>
+                <button class="button button-blue" type="submit">Save number</button>
+              </form>
+            </section>
+            <section class="settings-card hours-card">
+              <div class="settings-card-heading"><div><p class="eyebrow">Nairobi time</p><h2>Opening hours</h2></div><span class="settings-icon">◷</span></div>
+              <form id="hoursForm" class="settings-form hours-form">
+                <label for="openingTime">Open</label><input id="openingTime" type="time" required>
+                <label for="closingTime">Close</label><input id="closingTime" type="time" required>
+                <button class="button button-blue" type="submit">Save hours</button>
+              </form>
+            </section>
+            <section class="settings-card county-card">
+              <div class="settings-card-heading"><div><p class="eyebrow">Kenya-wide delivery</p><h2>County fees &amp; availability</h2></div><button class="button button-soft" type="button" id="refreshCountiesButton">↻ Refresh</button></div>
+              <div class="table-overflow">
+                <table class="admin-table county-table">
+                  <thead><tr><th>County</th><th>Delivery fee (KSh)</th><th>Available</th><th></th></tr></thead>
+                  <tbody id="countyRows"><tr><td colspan="4" class="table-loading">Loading counties…</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="admin-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">Inventory editor</p><h2 id="productDialogTitle">Add a product</h2></div><button class="admin-close" type="button" data-close-dialog="productDialog" aria-label="Close product editor">×</button></div>
+    <form id="productForm">
+      <input id="productId" type="hidden">
+      <div class="product-form-grid">
+        <label class="field-span-2" for="productName">Product name<input id="productName" maxlength="120" required></label>
+        <label for="productBrand">Brand<select id="productBrand" required></select></label>
+        <label for="productCategory">Category<select id="productCategory" required></select></label>
+        <label for="productGender">Gender<select id="productGender" required><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option><option value="unisex">Unisex</option></select></label>
+        <label for="productPrice">Price (KSh)<input id="productPrice" type="number" min="1" step="0.01" required></label>
+        <label for="productDiscount">Discount price (KSh)<input id="productDiscount" type="number" min="0.01" step="0.01" placeholder="No discount"></label>
+        <label for="productSort">Display order<input id="productSort" type="number" step="1" value="0"></label>
+        <label class="field-span-2" for="productDescription">Description<textarea id="productDescription" rows="3" maxlength="2000"></textarea></label>
+        <label class="check-field"><input id="productIsNew" type="checkbox"> New arrival</label>
+        <label class="check-field"><input id="productIsActive" type="checkbox" checked> Visible in shop</label>
+      </div>
+
+      <div class="editor-section">
+        <div class="editor-section-heading"><div><h3>Photos</h3><p>Upload JPG, PNG or WebP images, up to 8 MB each.</p></div><label class="button button-soft upload-button" for="productPhotos">＋ Upload photos<input id="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label></div>
+        <div class="photo-preview-list" id="photoPreviewList"><p class="muted-copy">No photos attached yet.</p></div>
+      </div>
+
+      <div class="editor-section">
+        <div class="editor-section-heading"><div><h3>Size &amp; colour stock</h3><p>Stock is tracked for each exact combination.</p></div><button type="button" class="button button-soft" id="addVariantButton">＋ Add variant</button></div>
+        <div class="variant-editor" id="variantEditor"></div>
+      </div>
+      <p class="admin-form-message" id="productMessage" role="status" aria-live="polite"></p>
+      <div class="dialog-actions"><button type="button" class="button button-soft" data-close-dialog="productDialog">Cancel</button><button type="submit" class="button button-blue" id="saveProductButton">Save product</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog meta-dialog" id="metaDialog" aria-labelledby="metaDialogTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">Catalog options</p><h2 id="metaDialogTitle">Brands &amp; categories</h2></div><button class="admin-close" type="button" data-close-dialog="metaDialog" aria-label="Close brands and categories">×</button></div>
+    <div class="meta-columns">
+      <section><h3>Brands</h3><form id="addBrandForm" class="meta-add-form"><label class="visually-hidden" for="newBrandName">New brand name</label><input id="newBrandName" placeholder="Add a brand" required><button type="submit" aria-label="Add brand">＋</button></form><div id="brandRows" class="meta-rows"></div></section>
+      <section><h3>Categories</h3><form id="addCategoryForm" class="meta-add-form"><label class="visually-hidden" for="newCategoryName">New category name</label><input id="newCategoryName" placeholder="Add a category" required><button type="submit" aria-label="Add category">＋</button></form><div id="categoryRows" class="meta-rows"></div></section>
+    </div>
+    <p class="admin-form-message" id="metaMessage" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <dialog class="admin-dialog import-dialog" id="importDialog" aria-labelledby="importDialogTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">Bulk catalog</p><h2 id="importDialogTitle">Import products</h2></div><button class="admin-close" type="button" data-close-dialog="importDialog" aria-label="Close CSV import">×</button></div>
+    <p class="import-help">Choose a CSV to preview it before saving. One row represents one size/colour variant. <a href="#" id="downloadCsvTemplate">Download the CSV template</a>.</p>
+    <label class="csv-file-label" for="csvFile">CSV file<input id="csvFile" type="file" accept=".csv,text/csv"></label>
+    <button class="button button-soft" type="button" id="previewCsvButton">Preview import</button>
+    <div class="csv-preview" id="csvPreview"><p class="muted-copy">Choose a file and preview it before importing.</p></div>
+    <p class="admin-form-message" id="importMessage" role="status" aria-live="polite"></p>
+    <div class="dialog-actions"><button type="button" class="button button-soft" data-close-dialog="importDialog">Cancel</button><button type="button" class="button button-blue" id="confirmImportButton" disabled>Import products</button></div>
+  </dialog>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>

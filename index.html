@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Find your next pair at KICKVERSE. Fresh sneakers and shoes, delivered across Kenya.">
+  <title>KICKVERSE — Find Your Next Pair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Free delivery in Nairobi on orders over KSh 10,000 <span aria-hidden="true">✦</span> Nationwide delivery</div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="KICKVERSE home">KICK<span>VERSE</span><i>.</i></a>
+    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#shop">Shop all</a>
+      <a href="#shop" data-quick-filter="new">New arrivals</a>
+      <a href="#shop" data-quick-filter="sale">On sale</a>
+      <a href="#sizeGuide" class="size-guide-link">Size guide</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Search shoes..." autocomplete="off">
+      </label>
+      <button class="icon-button wishlist-shortcut" id="wishlistShortcut" type="button" aria-label="Show wishlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.8 2.2Z"></path></svg>
+        <span class="wishlist-count" id="wishlistCount">0</span>
+      </button>
+      <button class="cart-button" id="openCart" type="button" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+        <span>Bag</span><b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Your style. Your stride.</p>
+        <h1 id="heroTitle">Make every<br>step <em>count.</em></h1>
+        <p class="hero-description">The pairs you’ve been looking for, from everyday essentials to your next big move.</p>
+        <a class="button button-blue" href="#shop">Shop the collection <span aria-hidden="true">↗</span></a>
+        <div class="hero-footnote"><span class="status-dot" id="shopStatusDot"></span><span id="shopStatus">Checking shop hours…</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrap">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Bold red athletic sneaker" fetchpriority="high">
+          <div class="hero-sticker"><span>STEP<br>INTO<br>YOUR<br><strong>VERSE.</strong></span></div>
+        </div>
+        <div class="hero-caption"><span>01 / 04</span><span>Move your own way</span></div>
+      </div>
+      <div class="hero-index" aria-hidden="true">K.V / 001</div>
+    </section>
+
+    <section class="trust-strip" aria-label="Our service highlights">
+      <div><span class="trust-icon">↗</span><span>Delivery across Kenya</span></div>
+      <div><span class="trust-icon">✓</span><span>Authentic kicks, always</span></div>
+      <div><span class="trust-icon">♡</span><span>Made for your everyday</span></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The KICKVERSE edit</p>
+          <h2>Find your <em>pair.</em></h2>
+        </div>
+        <button class="text-button" id="clearFilters" type="button">Clear filters <span aria-hidden="true">↗</span></button>
+      </div>
+
+      <div class="collection-tabs" role="group" aria-label="Quick product collections">
+        <button class="collection-tab is-active" data-quick-filter="all" type="button">All shoes</button>
+        <button class="collection-tab" data-quick-filter="new" type="button">New arrivals <span>NEW</span></button>
+        <button class="collection-tab" data-quick-filter="sale" type="button">On sale</button>
+        <button class="collection-tab" data-quick-filter="wishlist" type="button">My wishlist <span id="wishlistTabCount">0</span></button>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Product filters">
+          <div class="filter-heading"><h3>Filters</h3><button type="button" id="mobileFilterClose" aria-label="Close filters">×</button></div>
+          <label class="filter-field" for="categoryFilter">Category
+            <select id="categoryFilter"><option value="">All categories</option></select>
+          </label>
+          <label class="filter-field" for="genderFilter">Shop for
+            <select id="genderFilter">
+              <option value="">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option>
+            </select>
+          </label>
+          <label class="filter-field" for="brandFilter">Brand
+            <select id="brandFilter"><option value="">All brands</option></select>
+          </label>
+          <label class="filter-field" for="sizeFilter">Size
+            <select id="sizeFilter"><option value="">All sizes</option></select>
+          </label>
+          <div class="filter-field price-filter">
+            <label for="priceFilter">Maximum price <strong id="priceLabel">KSh 30,000</strong></label>
+            <input id="priceFilter" type="range" min="3000" max="30000" step="500" value="30000">
+            <div class="range-ends"><span>KSh 3,000</span><span>KSh 30,000</span></div>
+          </div>
+          <button type="button" class="button button-outline filter-apply" id="applyFilters">Show results</button>
+        </aside>
+        <div class="products-area">
+          <div class="results-bar">
+            <span id="resultsCount" aria-live="polite">Showing shoes</span>
+            <button type="button" class="filter-open" id="mobileFilterOpen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"></path></svg> Filter &amp; sort
+            </button>
+            <label class="sort-select" for="sortFilter"><span>Sort by</span>
+              <select id="sortFilter"><option value="featured">Featured</option><option value="newest">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
+            </label>
+          </div>
+          <p class="catalog-notice" id="catalogNotice" role="status" hidden></p>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-mark">K.</div><h3>No pairs found</h3><p>Try changing your search or clearing a filter.</p>
+            <button class="button button-blue" id="emptyClear" type="button">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="size-guide-section" id="sizeGuide">
+      <div class="size-guide-copy"><p class="eyebrow">The right fit, every time</p><h2>Not sure about<br>your <em>size?</em></h2><p>Measure your foot from heel to longest toe, then match it to our guide. If you’re between sizes, go one size up.</p></div>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead><tr><th>EU</th><th>UK</th><th>Foot length</th></tr></thead>
+          <tbody><tr><td>38</td><td>5</td><td>24 cm</td></tr><tr><td>39</td><td>6</td><td>24.7 cm</td></tr><tr><td>40</td><td>6.5</td><td>25.4 cm</td></tr><tr><td>41</td><td>7</td><td>26 cm</td></tr><tr><td>42</td><td>8</td><td>26.7 cm</td></tr><tr><td>43</td><td>9</td><td>27.4 cm</td></tr><tr><td>44</td><td>9.5</td><td>28 cm</td></tr><tr><td>45</td><td>10</td><td>28.7 cm</td></tr></tbody>
+        </table>
+        <p class="table-note">Sizes are approximate. Check each product for available sizes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="#">KICK<span>VERSE</span><i>.</i></a><p>Find your next pair.<br>Make your own moves.</p></div>
+      <div class="footer-links"><h3>Explore</h3><a href="#shop">Shop all shoes</a><a href="#shop" data-quick-filter="new">New arrivals</a><a href="#shop" data-quick-filter="sale">On sale</a></div>
+      <div class="footer-links"><h3>Need a hand?</h3><a href="#sizeGuide">Size guide</a><a href="#shop">Delivery across Kenya</a><span id="footerShopStatus">Shop hours: 9am–9pm EAT</span><a href="admin.html">Admin sign in</a></div>
+      <div class="footer-news"><p class="eyebrow">Good things, occasionally</p><h3>Stay in the loop.</h3><p>New drops, fresh fits and exclusive offers.</p><form id="newsletterForm"><label class="visually-hidden" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button type="submit" aria-label="Sign up">↗</button></form><p id="newsletterMessage" class="newsletter-message" aria-live="polite"></p></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="currentYear"></span> KICKVERSE. All rights reserved.</span><span>Made for the way you move <b>♥</b></span><span class="footer-location">Nairobi, Kenya · EAT</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">Your selection</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="closeCart" type="button" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><div class="empty-mark">K.</div><h3>Your bag is taking a breather.</h3><p>Find a pair that feels like you.</p><button class="button button-blue" id="continueShopping" type="button">Keep shopping</button></div>
+    <div class="drawer-footer" id="drawerFooter">
+      <button type="button" class="clear-cart" id="clearCart">Clear bag</button>
+      <div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">KSh 0</strong></div>
+      <p>Delivery is calculated at checkout.</p>
+      <button type="button" class="button button-blue checkout-placeholder" disabled>Checkout opens in the next stage</button>
+    </div>
+  </aside>
+
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="dialogProductName">
+    <button class="close-button dialog-close" id="closeProductDialog" type="button" aria-label="Close product details">×</button>
+    <div id="productDetail"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

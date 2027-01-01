@@ -1,0 +1,665 @@
+"use strict";
+
+const demoProducts = [
+  {
+    id: "air-motion-01", name: "Air Motion 01", brand: "Nike", category: "Sneakers", gender: "men",
+    price: 14500, discountPrice: 11900, isNew: true,
+    description: "A familiar favorite with a fresh feel. Lightweight cushioning and a clean, versatile shape make this pair ready for everyday wear.",
+    photos: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75&sat=-35",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75&hue=40"
+    ],
+    variants: [{ size: 40, color: "Red", stock: 2 }, { size: 41, color: "Red", stock: 4 }, { size: 42, color: "Red", stock: 3 }, { size: 43, color: "Red", stock: 0 }, { size: 42, color: "Black", stock: 3 }]
+  },
+  {
+    id: "court-low-classic", name: "Court Low Classic", brand: "Adidas", category: "Sneakers", gender: "unisex",
+    price: 12800, discountPrice: null, isNew: true,
+    description: "Clean court lines, soft padding and a timeless low-profile silhouette. An easy everyday staple, wherever your day takes you.",
+    photos: [
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75&sat=-25",
+      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75&hue=30"
+    ],
+    variants: [{ size: 38, color: "White", stock: 2 }, { size: 39, color: "White", stock: 3 }, { size: 40, color: "White", stock: 4 }, { size: 41, color: "White", stock: 2 }, { size: 42, color: "White", stock: 2 }]
+  },
+  {
+    id: "cloud-runner", name: "Cloud Runner", brand: "New Balance", category: "Sports shoes", gender: "women",
+    price: 16900, discountPrice: 14900, isNew: false,
+    description: "Responsive cushioning meets a breathable upper for smooth miles and all-day comfort. Built for the run, styled for the rest of the day.",
+    photos: [
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=75&sat=-25",
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=75&hue=30"
+    ],
+    variants: [{ size: 37, color: "Grey", stock: 2 }, { size: 38, color: "Grey", stock: 3 }, { size: 39, color: "Grey", stock: 2 }, { size: 40, color: "Grey", stock: 0 }, { size: 38, color: "Blue", stock: 2 }]
+  },
+  {
+    id: "heritage-high", name: "Heritage High", brand: "Converse", category: "Sneakers", gender: "unisex",
+    price: 11200, discountPrice: null, isNew: false,
+    description: "A high-top icon with durable canvas, a cushioned footbed and unmistakable throwback energy. Wear it your way, season after season.",
+    photos: [
+      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=75&sat=-30",
+      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=75&hue=25"
+    ],
+    variants: [{ size: 39, color: "Black", stock: 4 }, { size: 40, color: "Black", stock: 2 }, { size: 41, color: "Black", stock: 1 }, { size: 42, color: "Black", stock: 3 }]
+  },
+  {
+    id: "city-leather", name: "City Leather Lace-Up", brand: "KICKVERSE", category: "Official shoes", gender: "men",
+    price: 15600, discountPrice: null, isNew: true,
+    description: "A refined lace-up with a smooth finish and a comfortable, supportive sole. Smart enough for the office, relaxed enough for after hours.",
+    photos: [
+      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=75&sat=-25",
+      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=75&hue=20"
+    ],
+    variants: [{ size: 40, color: "Brown", stock: 2 }, { size: 41, color: "Brown", stock: 4 }, { size: 42, color: "Brown", stock: 3 }, { size: 43, color: "Brown", stock: 1 }]
+  },
+  {
+    id: "trail-ground", name: "Trail Ground Boot", brand: "Timberland", category: "Boots", gender: "men",
+    price: 22400, discountPrice: 19900, isNew: false,
+    description: "A rugged everyday boot with a sturdy tread, padded collar and a dependable feel. Made for city streets and weekend escapes alike.",
+    photos: [
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=700&q=75&sat=-25",
+      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=700&q=75&hue=20"
+    ],
+    variants: [{ size: 40, color: "Wheat", stock: 2 }, { size: 41, color: "Wheat", stock: 1 }, { size: 42, color: "Wheat", stock: 3 }, { size: 43, color: "Wheat", stock: 2 }]
+  },
+  {
+    id: "everyday-slide", name: "Everyday Slide", brand: "Puma", category: "Sandals", gender: "women",
+    price: 6800, discountPrice: 5400, isNew: false,
+    description: "Easy on, easy out. A cushioned footbed and supportive strap make this slide your go-to for slow mornings and sunny afternoons.",
+    photos: [
+      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=75&sat=-30",
+      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=75&hue=25"
+    ],
+    variants: [{ size: 36, color: "Black", stock: 3 }, { size: 37, color: "Black", stock: 5 }, { size: 38, color: "Black", stock: 4 }, { size: 39, color: "Black", stock: 2 }]
+  },
+  {
+    id: "studio-heel", name: "Studio Block Heel", brand: "KICKVERSE", category: "Heels", gender: "women",
+    price: 9800, discountPrice: null, isNew: true,
+    description: "A modern block heel with a softly cushioned insole and a secure fit. A little lift, a lot of confidence.",
+    photos: [
+      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=75&sat=-25",
+      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=75&hue=25"
+    ],
+    variants: [{ size: 36, color: "Nude", stock: 2 }, { size: 37, color: "Nude", stock: 3 }, { size: 38, color: "Nude", stock: 2 }, { size: 39, color: "Nude", stock: 1 }]
+  },
+  {
+    id: "junior-sprint", name: "Junior Sprint", brand: "Nike", category: "Sports shoes", gender: "kids",
+    price: 8500, discountPrice: 7200, isNew: true,
+    description: "Light, comfortable and ready for the playground. A flexible sole and easy on-and-off fit keep little feet moving.",
+    photos: [
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=82",
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=75&sat=-25",
+      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=75&hue=25"
+    ],
+    variants: [{ size: 30, color: "Blue", stock: 3 }, { size: 31, color: "Blue", stock: 2 }, { size: 32, color: "Blue", stock: 3 }, { size: 33, color: "Blue", stock: 1 }]
+  }
+];
+
+let products = demoProducts;
+
+const storage = {
+  read(key, fallback) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return value === null ? fallback : value;
+    } catch (error) {
+      console.warn(`Could not read ${key} from browser storage.`, error);
+      return fallback;
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+      console.warn(`Could not save ${key} to browser storage.`, error);
+      showToast("Browser storage is unavailable. Your changes may not be saved.");
+    }
+  }
+};
+
+let cart = storage.read("kickverse-cart", []);
+let wishlist = storage.read("kickverse-wishlist", []);
+let activeCollection = "all";
+let selectedProductId = null;
+let selectedVariant = null;
+let toastTimeout;
+
+const elements = {
+  grid: document.querySelector("#productGrid"),
+  resultCount: document.querySelector("#resultsCount"),
+  catalogNotice: document.querySelector("#catalogNotice"),
+  emptyState: document.querySelector("#emptyState"),
+  category: document.querySelector("#categoryFilter"),
+  gender: document.querySelector("#genderFilter"),
+  brand: document.querySelector("#brandFilter"),
+  size: document.querySelector("#sizeFilter"),
+  price: document.querySelector("#priceFilter"),
+  priceLabel: document.querySelector("#priceLabel"),
+  sort: document.querySelector("#sortFilter"),
+  search: document.querySelector("#searchInput"),
+  cartCount: document.querySelector("#cartCount"),
+  drawerCount: document.querySelector("#drawerCount"),
+  wishlistCount: document.querySelector("#wishlistCount"),
+  wishlistTabCount: document.querySelector("#wishlistTabCount"),
+  cartItems: document.querySelector("#cartItems"),
+  cartEmpty: document.querySelector("#cartEmpty"),
+  drawerFooter: document.querySelector("#drawerFooter"),
+  cartSubtotal: document.querySelector("#cartSubtotal"),
+  drawer: document.querySelector("#cartDrawer"),
+  overlay: document.querySelector("#overlay"),
+  dialog: document.querySelector("#productDialog"),
+  detail: document.querySelector("#productDetail"),
+  toast: document.querySelector("#toast")
+};
+
+const fallbackImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Crect width='800' height='800' fill='%23f0f2f5'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' fill='%230066ff' font-family='Arial' font-size='86' font-weight='700'%3EK.%3C/text%3E%3C/svg%3E";
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function safeImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:"
+      ? url.href
+      : fallbackImage;
+  } catch {
+    return fallbackImage;
+  }
+}
+
+function showCatalogNotice(message, type) {
+  elements.catalogNotice.hidden = false;
+  elements.catalogNotice.textContent = message;
+  elements.catalogNotice.classList.toggle("is-error", type === "error");
+}
+
+function isSupabaseConfigured() {
+  const config = window.KICKVERSE_CONFIG;
+  return Boolean(
+    config
+    && typeof config.supabaseUrl === "string"
+    && /^https?:\/\//i.test(config.supabaseUrl)
+    && typeof config.supabaseAnonKey === "string"
+    && config.supabaseAnonKey.length > 20
+    && !config.supabaseUrl.includes("YOUR_")
+    && !config.supabaseAnonKey.includes("YOUR_")
+  );
+}
+
+async function loadSupabaseProducts() {
+  if (!isSupabaseConfigured()) {
+    showCatalogNotice("Demo catalog is showing. Add your Supabase project URL and public anon/publishable key in config.js to load the live catalog.");
+    return;
+  }
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("The Supabase JavaScript client did not load. Check your internet connection and reload.");
+  }
+
+  const config = window.KICKVERSE_CONFIG;
+  const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+  const { data, error } = await client
+    .from("products")
+    .select("id,name,gender,price,discount_price,description,is_new,brand:brands(name),category:categories(name),photos:product_photos(image_url,sort_order),variants:product_variants(id,size,color,stock)")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) throw error;
+
+  products = data.map(row => ({
+    id: row.id,
+    name: row.name,
+    brand: row.brand?.name || "KICKVERSE",
+    category: row.category?.name || "Shoes",
+    gender: row.gender,
+    price: Number(row.price),
+    discountPrice: row.discount_price === null ? null : Number(row.discount_price),
+    description: row.description,
+    isNew: row.is_new,
+    photos: (row.photos || [])
+      .slice()
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map(photo => photo.image_url),
+    variants: (row.variants || []).map(variant => ({
+      id: variant.id,
+      size: Number(variant.size),
+      color: variant.color,
+      stock: variant.stock
+    }))
+  }));
+}
+
+function formatPrice(value) {
+  return `KSh ${Number(value).toLocaleString("en-KE")}`;
+}
+
+function setImageFallback(image) {
+  image.addEventListener("error", () => {
+    image.src = fallbackImage;
+  }, { once: true });
+}
+
+function populateFilters() {
+  const categories = [...new Set(products.map(product => product.category))].sort();
+  const brands = [...new Set(products.map(product => product.brand))].sort();
+  const sizes = [...new Set(products.flatMap(product => product.variants.map(variant => variant.size)))].sort((a, b) => a - b);
+  categories.forEach(category => elements.category.add(new Option(category, category)));
+  brands.forEach(brand => elements.brand.add(new Option(brand, brand)));
+  sizes.forEach(size => elements.size.add(new Option(size, size)));
+}
+
+function productPrice(product) {
+  return product.discountPrice || product.price;
+}
+
+function renderProductCard(product) {
+  const discounted = Boolean(product.discountPrice && product.discountPrice < product.price);
+  const saved = wishlist.includes(product.id);
+  const card = document.createElement("article");
+  card.className = "product-card";
+  card.innerHTML = `
+    <div class="product-image">
+      <button class="product-photo" type="button" data-product="${escapeHtml(product.id)}" aria-label="View ${escapeHtml(product.name)}">
+        <img src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="${escapeHtml(product.name)} by ${escapeHtml(product.brand)}" loading="lazy">
+      </button>
+      ${product.isNew ? '<span class="product-badge">Just dropped</span>' : discounted ? '<span class="product-badge sale">On sale</span>' : ""}
+      <button class="wish-button${saved ? " is-saved" : ""}" type="button" data-wishlist="${escapeHtml(product.id)}" aria-label="${saved ? "Remove from" : "Add to"} wishlist" aria-pressed="${saved}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.8 2.2Z"></path></svg>
+      </button>
+      <button class="quick-add" type="button" data-product="${escapeHtml(product.id)}">Choose size &amp; colour</button>
+    </div>
+    <div class="product-info">
+      <p class="product-brand">${escapeHtml(product.brand)}</p>
+      <div class="product-title-row"><h3 class="product-name">${escapeHtml(product.name)}</h3></div>
+      <p class="product-category">${escapeHtml(product.category)} · ${escapeHtml(product.gender === "unisex" ? "Unisex" : product.gender)}</p>
+      <p class="product-price">${formatPrice(productPrice(product))}${discounted ? `<span class="old-price">${formatPrice(product.price)}</span><span class="discount-text">-${Math.round((1 - product.discountPrice / product.price) * 100)}%</span>` : ""}</p>
+    </div>`;
+  const image = card.querySelector("img");
+  setImageFallback(image);
+  return card;
+}
+
+function getFilteredProducts() {
+  const search = elements.search.value.trim().toLowerCase();
+  const selectedSize = elements.size.value;
+  let visible = products.filter(product => {
+    const matchesSearch = !search || [product.name, product.brand, product.category, product.gender].join(" ").toLowerCase().includes(search);
+    const matchesCategory = !elements.category.value || product.category === elements.category.value;
+    const matchesGender = !elements.gender.value || product.gender === elements.gender.value || product.gender === "unisex";
+    const matchesBrand = !elements.brand.value || product.brand === elements.brand.value;
+    const matchesPrice = productPrice(product) <= Number(elements.price.value);
+    const matchesSize = !selectedSize || product.variants.some(variant => variant.size === Number(selectedSize) && variant.stock > 0);
+    const matchesCollection = activeCollection === "all" ||
+      (activeCollection === "new" && product.isNew) ||
+      (activeCollection === "sale" && Boolean(product.discountPrice)) ||
+      (activeCollection === "wishlist" && wishlist.includes(product.id));
+    return matchesSearch && matchesCategory && matchesGender && matchesBrand && matchesPrice && matchesSize && matchesCollection;
+  });
+
+  if (elements.sort.value === "newest") visible = visible.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+  if (elements.sort.value === "price-low") visible = visible.sort((a, b) => productPrice(a) - productPrice(b));
+  if (elements.sort.value === "price-high") visible = visible.sort((a, b) => productPrice(b) - productPrice(a));
+  return visible;
+}
+
+function renderProducts() {
+  const visible = getFilteredProducts();
+  elements.grid.replaceChildren(...visible.map(renderProductCard));
+  elements.emptyState.hidden = visible.length > 0;
+  elements.grid.hidden = visible.length === 0;
+  elements.resultCount.textContent = `Showing ${visible.length} ${visible.length === 1 ? "pair" : "pairs"}`;
+}
+
+function updateWishlistCount() {
+  elements.wishlistCount.textContent = wishlist.length;
+  elements.wishlistTabCount.textContent = wishlist.length;
+}
+
+function toggleWishlist(productId) {
+  wishlist = wishlist.includes(productId) ? wishlist.filter(id => id !== productId) : [...wishlist, productId];
+  storage.write("kickverse-wishlist", wishlist);
+  updateWishlistCount();
+  renderProducts();
+  if (activeCollection === "wishlist" && !wishlist.length) setCollection("all");
+  showToast(wishlist.includes(productId) ? "Added to your wishlist" : "Removed from your wishlist");
+}
+
+function setCollection(collection) {
+  activeCollection = collection;
+  document.querySelectorAll(".collection-tab").forEach(tab => {
+    tab.classList.toggle("is-active", tab.dataset.quickFilter === collection);
+  });
+  renderProducts();
+  document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function findVariant(product, size, color) {
+  return product.variants.find(variant => variant.size === Number(size) && variant.color === color);
+}
+
+function openProduct(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+  selectedProductId = product.id;
+  selectedVariant = null;
+  const colors = [...new Set(product.variants.map(variant => variant.color))];
+  const availableSizes = [...new Set(product.variants.map(variant => variant.size))].sort((a, b) => a - b);
+  const discounted = Boolean(product.discountPrice);
+  elements.detail.innerHTML = `
+    <div class="product-detail-layout">
+      <div class="detail-gallery">
+        <img class="detail-main-image" id="detailMainImage" src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="${escapeHtml(product.name)} by ${escapeHtml(product.brand)}">
+        <div class="detail-thumbnails">${product.photos.map((photo, index) => `<button class="detail-thumbnail${index === 0 ? " is-active" : ""}" type="button" data-photo-index="${index}" aria-label="Show product photo ${index + 1}"><img src="${escapeHtml(safeImageUrl(photo))}" alt=""></button>`).join("")}</div>
+      </div>
+      <div class="detail-info">
+        <p class="product-brand">${escapeHtml(product.brand)} · ${escapeHtml(product.category)}</p>
+        <h2 id="dialogProductName">${escapeHtml(product.name)}</h2>
+        <p class="product-price">${formatPrice(productPrice(product))}${discounted ? `<span class="old-price">${formatPrice(product.price)}</span>` : ""}</p>
+        <p class="detail-description">${escapeHtml(product.description)}</p>
+        <div class="detail-option"><div class="detail-option-heading"><span>Colour</span><span id="selectedColorLabel">Choose a colour</span></div><div class="color-options">${colors.map(color => `<button class="color-option" type="button" data-color="${escapeHtml(color)}">${escapeHtml(color)}</button>`).join("")}</div></div>
+        <div class="detail-option"><div class="detail-option-heading"><span>EU size</span><span id="selectedSizeLabel">Choose a size</span></div><div class="size-options">${availableSizes.map(size => `<button class="size-option" type="button" data-size="${escapeHtml(size)}" disabled>${escapeHtml(size)}</button>`).join("")}</div></div>
+        <p class="stock-message" id="stockMessage" aria-live="polite">Select a colour and size to check availability.</p>
+        <button class="button button-blue detail-add" id="detailAdd" type="button" disabled>Choose your size</button>
+      </div>
+    </div>`;
+  setImageFallback(elements.detail.querySelector("#detailMainImage"));
+  elements.dialog.showModal();
+  document.body.classList.add("has-panel");
+}
+
+function updateVariantAvailability() {
+  const product = products.find(item => item.id === selectedProductId);
+  const color = elements.detail.querySelector(".color-option.is-selected")?.dataset.color;
+  const sizeButtons = elements.detail.querySelectorAll(".size-option");
+  sizeButtons.forEach(button => {
+    const variant = findVariant(product, button.dataset.size, color);
+    button.disabled = !color || !variant || variant.stock < 1;
+    button.classList.remove("is-selected");
+  });
+  selectedVariant = null;
+  elements.detail.querySelector("#selectedSizeLabel").textContent = "Choose a size";
+  elements.detail.querySelector("#stockMessage").textContent = color ? "Choose an available size." : "Select a colour and size to check availability.";
+  elements.detail.querySelector("#stockMessage").classList.remove("is-out");
+  const addButton = elements.detail.querySelector("#detailAdd");
+  addButton.disabled = true;
+  addButton.textContent = "Choose your size";
+}
+
+function chooseColor(color) {
+  elements.detail.querySelectorAll(".color-option").forEach(button => button.classList.toggle("is-selected", button.dataset.color === color));
+  elements.detail.querySelector("#selectedColorLabel").textContent = color;
+  updateVariantAvailability();
+}
+
+function chooseSize(size) {
+  const product = products.find(item => item.id === selectedProductId);
+  const color = elements.detail.querySelector(".color-option.is-selected")?.dataset.color;
+  const variant = findVariant(product, size, color);
+  if (!variant || variant.stock < 1) return;
+  selectedVariant = { size: Number(size), color };
+  elements.detail.querySelectorAll(".size-option").forEach(button => button.classList.toggle("is-selected", Number(button.dataset.size) === Number(size)));
+  elements.detail.querySelector("#selectedSizeLabel").textContent = size;
+  elements.detail.querySelector("#stockMessage").textContent = variant.stock === 1 ? "Only 1 left in this size and colour." : `${variant.stock} available in this size and colour.`;
+  elements.detail.querySelector("#detailAdd").disabled = false;
+  elements.detail.querySelector("#detailAdd").textContent = "Add to bag — " + formatPrice(productPrice(product));
+}
+
+function addToCart(productId, variantChoice) {
+  const product = products.find(item => item.id === productId);
+  if (!product || !variantChoice) return;
+  const variant = findVariant(product, variantChoice.size, variantChoice.color);
+  if (!variant || variant.stock < 1) {
+    showToast("That size and colour is sold out.");
+    return;
+  }
+  const key = `${productId}:${variant.size}:${variant.color}`;
+  const existing = cart.find(item => item.key === key);
+  if (existing) {
+    if (existing.quantity >= variant.stock) {
+      showToast(`Only ${variant.stock} available in this size and colour.`);
+      return;
+    }
+    existing.quantity += 1;
+  } else {
+    cart.push({ key, productId, size: variant.size, color: variant.color, quantity: 1 });
+  }
+  saveCart();
+  showToast(`${product.name} added to your bag`);
+}
+
+function saveCart() {
+  storage.write("kickverse-cart", cart);
+  renderCart();
+}
+
+function getCartLines() {
+  return cart.map(item => {
+    const product = products.find(entry => entry.id === item.productId);
+    return product ? { ...item, product, variant: findVariant(product, item.size, item.color) } : null;
+  }).filter(Boolean);
+}
+
+function renderCart() {
+  const lines = getCartLines();
+  const count = lines.reduce((total, item) => total + item.quantity, 0);
+  const subtotal = lines.reduce((total, item) => total + productPrice(item.product) * item.quantity, 0);
+  elements.cartCount.textContent = count;
+  elements.drawerCount.textContent = `(${count})`;
+  elements.cartSubtotal.textContent = formatPrice(subtotal);
+  elements.cartItems.replaceChildren(...lines.map(item => {
+    const row = document.createElement("article");
+    row.className = "cart-line";
+    row.innerHTML = `
+      <img src="${escapeHtml(safeImageUrl(item.product.photos[0]))}" alt="${escapeHtml(item.product.name)}" loading="lazy">
+      <div><h3>${escapeHtml(item.product.name)}</h3><p>Size ${escapeHtml(item.size)} · ${escapeHtml(item.color)}</p><span class="cart-line-price">${formatPrice(productPrice(item.product))}</span>
+      <div class="quantity-control"><button type="button" data-cart-action="decrease" data-key="${escapeHtml(item.key)}" aria-label="Decrease quantity">−</button><span>${escapeHtml(item.quantity)}</span><button type="button" data-cart-action="increase" data-key="${escapeHtml(item.key)}" aria-label="Increase quantity">+</button></div></div>
+      <button type="button" class="remove-item" data-cart-action="remove" data-key="${escapeHtml(item.key)}">Remove</button>`;
+    setImageFallback(row.querySelector("img"));
+    return row;
+  }));
+  elements.cartEmpty.classList.toggle("is-visible", lines.length === 0);
+  elements.drawerFooter.classList.toggle("is-empty", lines.length === 0);
+  elements.cartItems.hidden = lines.length === 0;
+}
+
+function updateCartItem(key, action) {
+  const itemIndex = cart.findIndex(item => item.key === key);
+  if (itemIndex < 0) return;
+  const item = cart[itemIndex];
+  if (action === "remove") {
+    cart.splice(itemIndex, 1);
+  } else if (action === "decrease") {
+    item.quantity -= 1;
+    if (item.quantity <= 0) cart.splice(itemIndex, 1);
+  } else if (action === "increase") {
+    const product = products.find(entry => entry.id === item.productId);
+    const variant = product && findVariant(product, item.size, item.color);
+    if (!variant || item.quantity >= variant.stock) {
+      showToast(`Only ${variant?.stock || 0} available in this size and colour.`);
+      return;
+    }
+    item.quantity += 1;
+  }
+  saveCart();
+}
+
+function openCart() {
+  elements.overlay.hidden = false;
+  elements.drawer.classList.add("is-open");
+  elements.drawer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("has-panel");
+  document.querySelector("#closeCart").focus();
+}
+
+function closeCart() {
+  elements.drawer.classList.remove("is-open");
+  elements.drawer.setAttribute("aria-hidden", "true");
+  if (!elements.dialog.open) {
+    elements.overlay.hidden = true;
+    document.body.classList.remove("has-panel");
+  }
+}
+
+function showToast(message) {
+  elements.toast.textContent = message;
+  elements.toast.classList.add("is-visible");
+  window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => elements.toast.classList.remove("is-visible"), 2400);
+}
+
+function updateShopStatus() {
+  const nowParts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Nairobi", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const hour = Number(nowParts.find(part => part.type === "hour").value);
+  const minute = Number(nowParts.find(part => part.type === "minute").value);
+  const totalMinutes = hour * 60 + minute;
+  const opensAt = 9 * 60;
+  const closesAt = 21 * 60;
+  const open = totalMinutes >= opensAt && totalMinutes < closesAt;
+  const status = document.querySelector("#shopStatus");
+  const dot = document.querySelector("#shopStatusDot");
+  status.textContent = open ? "We’re open · 9am–9pm EAT" : totalMinutes < opensAt ? "We open at 9am EAT" : "We’re closed · back at 9am EAT";
+  dot.classList.toggle("is-closed", !open);
+  document.querySelector("#footerShopStatus").textContent = open ? "Open now · 9am–9pm EAT" : "Shop hours: 9am–9pm EAT";
+}
+
+function clearFilters() {
+  elements.category.value = "";
+  elements.gender.value = "";
+  elements.brand.value = "";
+  elements.size.value = "";
+  elements.price.value = "30000";
+  elements.priceLabel.textContent = formatPrice(30000);
+  elements.search.value = "";
+  elements.sort.value = "featured";
+  if (activeCollection === "wishlist" && wishlist.length === 0) activeCollection = "all";
+  renderProducts();
+}
+
+function handleQuickFilter(event) {
+  const link = event.target.closest("[data-quick-filter]");
+  if (!link) return;
+  event.preventDefault();
+  setCollection(link.dataset.quickFilter);
+  document.querySelector("#mainNav").classList.remove("is-open");
+  document.querySelector("#menuToggle").setAttribute("aria-expanded", "false");
+}
+
+async function init() {
+  try {
+    await loadSupabaseProducts();
+  } catch (error) {
+    console.error("KICKVERSE could not load the Supabase catalog.", error);
+    products = [];
+    showCatalogNotice("The live catalog could not be loaded. Check config.js, then verify schema.sql and seed.sql were run in Supabase. Open the browser console for details.", "error");
+  }
+  populateFilters();
+  renderProducts();
+  renderCart();
+  updateWishlistCount();
+  updateShopStatus();
+  document.querySelector("#currentYear").textContent = new Date().getFullYear();
+
+  [elements.category, elements.gender, elements.brand, elements.size, elements.sort].forEach(control => control.addEventListener("change", renderProducts));
+  elements.search.addEventListener("input", renderProducts);
+  elements.price.addEventListener("input", () => {
+    elements.priceLabel.textContent = formatPrice(elements.price.value);
+    renderProducts();
+  });
+
+  document.querySelector("#clearFilters").addEventListener("click", clearFilters);
+  document.querySelector("#emptyClear").addEventListener("click", clearFilters);
+  document.querySelectorAll("[data-quick-filter]").forEach(link => link.addEventListener("click", handleQuickFilter));
+  document.querySelector("#wishlistShortcut").addEventListener("click", () => setCollection("wishlist"));
+  document.querySelector("#productGrid").addEventListener("click", event => {
+    const wishButton = event.target.closest("[data-wishlist]");
+    if (wishButton) {
+      event.stopPropagation();
+      toggleWishlist(wishButton.dataset.wishlist);
+      return;
+    }
+    const productTrigger = event.target.closest("[data-product]");
+    if (productTrigger) openProduct(productTrigger.dataset.product);
+  });
+  elements.detail.addEventListener("click", event => {
+    const colorButton = event.target.closest("[data-color]");
+    const sizeButton = event.target.closest("[data-size]");
+    const photoButton = event.target.closest("[data-photo-index]");
+    if (colorButton) chooseColor(colorButton.dataset.color);
+    if (sizeButton) chooseSize(sizeButton.dataset.size);
+    if (photoButton) {
+      const product = products.find(item => item.id === selectedProductId);
+      const index = Number(photoButton.dataset.photoIndex);
+      const mainImage = elements.detail.querySelector("#detailMainImage");
+      if (product?.photos[index]) {
+        mainImage.src = safeImageUrl(product.photos[index]);
+        mainImage.alt = `${product.name}, photo ${index + 1}`;
+        elements.detail.querySelectorAll(".detail-thumbnail").forEach(button => button.classList.toggle("is-active", button === photoButton));
+      }
+    }
+    if (event.target.closest("#detailAdd")) {
+      addToCart(selectedProductId, selectedVariant);
+      elements.dialog.close();
+      document.body.classList.remove("has-panel");
+    }
+  });
+  document.querySelector("#closeProductDialog").addEventListener("click", () => elements.dialog.close());
+  elements.dialog.addEventListener("close", () => document.body.classList.remove("has-panel"));
+
+  document.querySelector("#openCart").addEventListener("click", openCart);
+  document.querySelector("#closeCart").addEventListener("click", closeCart);
+  document.querySelector("#continueShopping").addEventListener("click", closeCart);
+  elements.overlay.addEventListener("click", closeCart);
+  elements.cartItems.addEventListener("click", event => {
+    const actionButton = event.target.closest("[data-cart-action]");
+    if (actionButton) updateCartItem(actionButton.dataset.key, actionButton.dataset.cartAction);
+  });
+  document.querySelector("#clearCart").addEventListener("click", () => {
+    cart = [];
+    saveCart();
+  });
+
+  const menuToggle = document.querySelector("#menuToggle");
+  menuToggle.addEventListener("click", () => {
+    const menu = document.querySelector("#mainNav");
+    const isOpen = menu.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  });
+  document.querySelector("#mobileFilterOpen").addEventListener("click", () => document.querySelector(".filters").classList.add("is-open"));
+  document.querySelector("#mobileFilterClose").addEventListener("click", () => document.querySelector(".filters").classList.remove("is-open"));
+  document.querySelector("#applyFilters").addEventListener("click", () => document.querySelector(".filters").classList.remove("is-open"));
+
+  document.querySelector("#newsletterForm").addEventListener("submit", event => {
+    event.preventDefault();
+    document.querySelector("#newsletterMessage").textContent = "Thanks for stopping by — newsletter signup comes in a later stage.";
+    event.currentTarget.reset();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeCart();
+      document.querySelector(".filters").classList.remove("is-open");
+      document.querySelector("#mainNav").classList.remove("is-open");
+      document.querySelector("#menuToggle").setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+init();
