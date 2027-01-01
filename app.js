@@ -135,6 +135,11 @@ let checkoutWhatsApp = "254142914469";
 let supabaseClient = null;
 let checkoutOpensAt = "09:00";
 let checkoutClosesAt = "21:00";
+let heroSlides = [];
+let heroProductIndex = 0;
+let areAllBrandsShown = false;
+
+const popularBrandNames = ["Nike", "Adidas", "Jordan", "Puma", "New Balance", "Vans", "Converse", "ASICS"];
 
 const elements = {
   grid: document.querySelector("#productGrid"),
@@ -149,7 +154,9 @@ const elements = {
   priceLabel: document.querySelector("#priceLabel"),
   sort: document.querySelector("#sortFilter"),
   search: document.querySelector("#searchInput"),
+  shopSearch: document.querySelector("#shopSearchInput"),
   cartCount: document.querySelector("#cartCount"),
+  navCartCount: document.querySelector("#navCartCount"),
   drawerCount: document.querySelector("#drawerCount"),
   wishlistCount: document.querySelector("#wishlistCount"),
   wishlistTabCount: document.querySelector("#wishlistTabCount"),
@@ -157,11 +164,14 @@ const elements = {
   cartEmpty: document.querySelector("#cartEmpty"),
   drawerFooter: document.querySelector("#drawerFooter"),
   cartSubtotal: document.querySelector("#cartSubtotal"),
+  cartCounty: document.querySelector("#cartCounty"),
+  cartDelivery: document.querySelector("#cartDelivery"),
+  cartTotal: document.querySelector("#cartTotal"),
   drawer: document.querySelector("#cartDrawer"),
   overlay: document.querySelector("#overlay"),
   dialog: document.querySelector("#productDialog"),
   detail: document.querySelector("#productDetail"),
-  checkoutDialog: document.querySelector("#checkoutDialog"),
+  checkoutSection: document.querySelector("#checkoutSection"),
   checkoutForm: document.querySelector("#checkoutForm"),
   checkoutCounty: document.querySelector("#checkoutCounty"),
   checkoutItems: document.querySelector("#checkoutItems"),
@@ -280,6 +290,7 @@ async function loadCheckoutData() {
       { county_name: "Nairobi", fee: 350, is_available: true },
       { county_name: "Mombasa", fee: 600, is_available: true }
     ];
+    populateCountySelectors();
     return;
   }
   const [zonesResult, settingsResult] = await Promise.all([
@@ -291,13 +302,54 @@ async function loadCheckoutData() {
   checkoutZones = zonesResult.data || [];
   const whatsapp = (settingsResult.data || []).find(row => row.setting_key === "whatsapp_number");
   if (typeof whatsapp?.setting_value === "string") {
-    checkoutWhatsApp = whatsapp.setting_value.replace(/\D/g, "") || checkoutWhatsApp;
+    const digits = whatsapp.setting_value.replace(/\D/g, "");
+    checkoutWhatsApp = digits.startsWith("0") ? `254${digits.slice(1)}` : digits || checkoutWhatsApp;
   }
   const hours = (settingsResult.data || []).find(row => row.setting_key === "opening_hours");
   if (hours?.setting_value && typeof hours.setting_value === "object") {
     checkoutOpensAt = hours.setting_value.open || checkoutOpensAt;
     checkoutClosesAt = hours.setting_value.close || checkoutClosesAt;
   }
+  populateCountySelectors();
+  updateContactDetails();
+}
+
+function populateCountySelectors() {
+  const options = '<option value="">Choose county</option>' + checkoutZones.map(zone =>
+    `<option value="${escapeHtml(zone.county_name)}">${escapeHtml(zone.county_name)}</option>`
+  ).join("");
+  const selectedCounty = elements.cartCounty.value;
+  elements.cartCounty.innerHTML = options;
+  elements.cartCounty.value = selectedCounty;
+}
+
+function formatLocalContactNumber(number) {
+  const digits = String(number || "").replace(/\D/g, "");
+  if (digits.startsWith("254")) return `0${digits.slice(3)}`;
+  return digits;
+}
+
+function updateContactDetails() {
+  const phone = formatLocalContactNumber(checkoutWhatsApp);
+  document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
+    link.href = `https://wa.me/${checkoutWhatsApp}`;
+  });
+  document.querySelectorAll("[data-contact-phone]").forEach(link => {
+    link.textContent = phone;
+    link.href = `tel:${phone}`;
+  });
+  document.querySelectorAll("[data-call-link]").forEach(link => {
+    link.href = `tel:${phone}`;
+  });
+  const hours = `${formatClockTime(checkoutOpensAt)}–${formatClockTime(checkoutClosesAt)} EAT`;
+  document.querySelector("#contactHours").textContent = hours;
+}
+
+function formatClockTime(value) {
+  const [rawHour, rawMinute] = String(value).split(":").map(Number);
+  const hour = rawHour % 12 || 12;
+  const minute = rawMinute ? `:${String(rawMinute).padStart(2, "0")}` : "";
+  return `${hour}${minute}${rawHour >= 12 ? "pm" : "am"}`;
 }
 
 function renderCheckout() {
@@ -310,10 +362,12 @@ function renderCheckout() {
     </div>
   `).join("");
   elements.checkoutSubtotal.textContent = formatPrice(subtotal);
-  updateCheckoutTotals();
-  elements.checkoutCounty.innerHTML = '<option value="">Choose county</option>' + checkoutZones.map(zone =>
+  const countiesMarkup = '<option value="">Choose county</option>' + checkoutZones.map(zone =>
     `<option value="${escapeHtml(zone.county_name)}">${escapeHtml(zone.county_name)}</option>`
   ).join("");
+  elements.checkoutCounty.innerHTML = countiesMarkup;
+  elements.checkoutCounty.value = elements.cartCounty.value;
+  updateCheckoutTotals();
 }
 
 function getCheckoutDelivery() {
@@ -338,13 +392,116 @@ function openCheckout() {
     return;
   }
   renderCheckout();
-  elements.checkoutDialog.showModal();
-  document.body.classList.add("has-panel");
+  elements.checkoutSection.hidden = false;
+  elements.checkoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function closeCheckout() {
-  if (elements.checkoutDialog.open) elements.checkoutDialog.close();
-  document.body.classList.remove("has-panel");
+  elements.checkoutSection.hidden = true;
+  elements.drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function categoryIcon(category) {
+  const normalized = String(category).toLowerCase();
+  if (normalized.includes("sneaker")) return "👟";
+  if (normalized.includes("boot")) return "🥾";
+  if (normalized.includes("heel")) return "👠";
+  if (normalized.includes("sandal")) return "🩴";
+  if (normalized.includes("official") || normalized.includes("formal")) return "👞";
+  if (normalized.includes("sport")) return "🏃";
+  return "◈";
+}
+
+function renderCatalogHighlights() {
+  const featured = products.slice(0, 6);
+  const categoriesContainer = document.querySelector("#categoryCards");
+  const navCategories = document.querySelector("#navCategoryLinks");
+  const featuredTrack = document.querySelector("#featuredTrack");
+  const categoryNames = [...new Set(products.map(product => product.category))].sort();
+  const discounts = products.filter(product => product.discountPrice && product.discountPrice < product.price);
+  heroSlides = [
+    { name: "Featured sneaker", brand: "KICKVERSE", heroAsset: "images/hero-shoe.png" },
+    ...products.filter(product => product.photos[0])
+  ];
+  showHeroSlide(0);
+  renderBrandCards();
+
+  categoriesContainer.innerHTML = categoryNames.length ? categoryNames.map(category => {
+    const count = products.filter(product => product.category === category).length;
+    return `<button class="category-card" type="button" data-category-choice="${escapeHtml(category)}">
+      <span class="category-icon" aria-hidden="true">${categoryIcon(category)}</span>
+      <span><strong>${escapeHtml(category)}</strong><small>${count} ${count === 1 ? "style" : "styles"}</small></span>
+      <span class="category-arrow" aria-hidden="true">↗</span>
+    </button>`;
+  }).join("") : '<p class="catalog-loading">Categories will appear when products are available.</p>';
+
+  navCategories.innerHTML = '<a href="#shop">Shop all</a>' + categoryNames.map(category =>
+    `<a href="#shop" data-category-choice="${escapeHtml(category)}">${escapeHtml(category)}</a>`
+  ).join("");
+
+  if (featured.length) {
+    const repeated = [...featured, ...featured];
+    featuredTrack.innerHTML = repeated.map((product, index) => `
+      <button class="featured-item" type="button" data-product="${escapeHtml(product.id)}" ${index >= featured.length ? 'aria-hidden="true" tabindex="-1"' : ""}>
+        <img src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="" loading="lazy">
+        <span class="featured-item-info"><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.brand)}</small></span>
+        <span class="featured-item-price">${formatPrice(productPrice(product))}</span>
+      </button>
+    `).join("");
+    featuredTrack.querySelectorAll("img").forEach(setImageFallback);
+  } else {
+    featuredTrack.innerHTML = '<p class="catalog-loading">Explore the shop to see available shoes.</p>';
+  }
+
+  const offerProduct = discounts[0];
+  if (offerProduct) {
+    document.querySelector("#offerTitle").innerHTML = `Special offer on<br><em>${escapeHtml(offerProduct.name)}.</em>`;
+    document.querySelector("#offerDescription").textContent = `${offerProduct.brand} · ${formatPrice(offerProduct.discountPrice)} (was ${formatPrice(offerProduct.price)}).`;
+    document.querySelector("#offerProduct").innerHTML = `
+      <img src="${escapeHtml(safeImageUrl(offerProduct.photos[0]))}" alt="${escapeHtml(offerProduct.name)} by ${escapeHtml(offerProduct.brand)}" loading="lazy">
+      <span class="offer-product-label">Offer · ${formatPrice(offerProduct.discountPrice)}</span>`;
+    setImageFallback(document.querySelector("#offerProduct img"));
+  } else {
+    document.querySelector("#offerProduct").innerHTML = '<span class="offer-spark" aria-hidden="true">✳</span>';
+    document.querySelector("#offerDescription").textContent = "Explore the full collection and find a pair for your next move.";
+  }
+}
+
+function renderBrandCards() {
+  const liveBrands = [...new Set(products.map(product => product.brand))];
+  const brands = areAllBrandsShown
+    ? [...new Map([...popularBrandNames, ...liveBrands].map(name => [name.toLowerCase(), name])).values()]
+    : popularBrandNames;
+  document.querySelector("#brandCards").innerHTML = brands.map(name =>
+    `<button class="brand-card" type="button" data-brand-choice="${escapeHtml(name)}" aria-pressed="false"><span>${escapeHtml(name)}</span></button>`
+  ).join("");
+}
+
+function showHeroSlide(index) {
+  const image = document.querySelector("#heroProductImage");
+  heroProductIndex = (index + heroSlides.length) % heroSlides.length;
+  const product = heroSlides[heroProductIndex];
+  const placeholder = document.querySelector("#heroShoePlaceholder");
+  const source = product.heroAsset || safeImageUrl(product.photos[0]);
+  image.hidden = true;
+  placeholder.hidden = false;
+  image.onload = () => {
+    image.hidden = false;
+    placeholder.hidden = true;
+  };
+  image.onerror = () => {
+    image.hidden = true;
+    placeholder.hidden = false;
+  };
+  image.src = source;
+  if (image.complete) {
+    if (image.naturalWidth > 0) image.onload();
+    else image.onerror();
+  }
+  image.alt = `${product.name} by ${product.brand}`;
+  document.querySelector("#heroProductCaption").textContent = `${product.brand} / ${product.name}`.toUpperCase();
+  document.querySelector("#heroSlideCount").textContent =
+    `${String(heroProductIndex + 1).padStart(2, "0")} / ${String(heroSlides.length).padStart(2, "0")}`;
 }
 
 function setImageFallback(image) {
@@ -358,7 +515,10 @@ function populateFilters() {
   const brands = [...new Set(products.map(product => product.brand))].sort();
   const sizes = [...new Set(products.flatMap(product => product.variants.map(variant => variant.size)))].sort((a, b) => a - b);
   categories.forEach(category => elements.category.add(new Option(category, category)));
-  brands.forEach(brand => elements.brand.add(new Option(brand, brand)));
+  [...brands, ...popularBrandNames].forEach(brand => {
+    const alreadyAdded = [...elements.brand.options].some(option => option.value.toLowerCase() === brand.toLowerCase());
+    if (!alreadyAdded) elements.brand.add(new Option(brand, brand));
+  });
   sizes.forEach(size => elements.size.add(new Option(size, size)));
 }
 
@@ -400,7 +560,7 @@ function getFilteredProducts() {
     const matchesSearch = !search || [product.name, product.brand, product.category, product.gender].join(" ").toLowerCase().includes(search);
     const matchesCategory = !elements.category.value || product.category === elements.category.value;
     const matchesGender = !elements.gender.value || product.gender === elements.gender.value || product.gender === "unisex";
-    const matchesBrand = !elements.brand.value || product.brand === elements.brand.value;
+    const matchesBrand = !elements.brand.value || product.brand.toLowerCase() === elements.brand.value.toLowerCase();
     const matchesPrice = productPrice(product) <= Number(elements.price.value);
     const matchesSize = !selectedSize || product.variants.some(variant => variant.size === Number(selectedSize) && variant.stock > 0);
     const matchesCollection = activeCollection === "all" ||
@@ -418,10 +578,44 @@ function getFilteredProducts() {
 
 function renderProducts() {
   const visible = getFilteredProducts();
+  const selectedBrand = elements.brand.value;
+  const brandTitle = document.querySelector("#productGridTitle");
+  brandTitle.textContent = selectedBrand ? `${selectedBrand} shoes` : "Find your pair.";
+  document.querySelector("#showAllBrands").hidden = !selectedBrand;
+  document.querySelectorAll("[data-brand-choice]").forEach(card => {
+    const selected = card.dataset.brandChoice.toLowerCase() === selectedBrand.toLowerCase();
+    card.classList.toggle("is-selected", selected);
+    card.setAttribute("aria-pressed", String(selected));
+  });
   elements.grid.replaceChildren(...visible.map(renderProductCard));
   elements.emptyState.hidden = visible.length > 0;
   elements.grid.hidden = visible.length === 0;
   elements.resultCount.textContent = `Showing ${visible.length} ${visible.length === 1 ? "pair" : "pairs"}`;
+  const brandExists = selectedBrand && products.some(product => product.brand.toLowerCase() === selectedBrand.toLowerCase());
+  elements.emptyState.querySelector("h3").textContent = selectedBrand && !brandExists ? "No pairs yet" : "No pairs found";
+  elements.emptyState.querySelector("p").textContent = selectedBrand && !brandExists
+    ? `There are no ${selectedBrand} shoes in the collection yet.`
+    : "Try changing your search or clearing a filter.";
+}
+
+function chooseBrand(brandName) {
+  const matchingOption = [...elements.brand.options].find(option => option.value.toLowerCase() === brandName.toLowerCase());
+  elements.brand.value = matchingOption ? matchingOption.value : "";
+  activeCollection = "all";
+  document.querySelectorAll(".collection-tab").forEach(tab => {
+    tab.classList.toggle("is-active", tab.dataset.quickFilter === "all");
+  });
+  renderProducts();
+  document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showAllBrands() {
+  areAllBrandsShown = true;
+  renderBrandCards();
+  elements.brand.value = "";
+  renderProducts();
+  document.querySelector("#mainNav").classList.remove("is-open");
+  document.querySelector("#menuToggle").setAttribute("aria-expanded", "false");
 }
 
 function updateWishlistCount() {
@@ -558,8 +752,12 @@ function renderCart() {
   const count = lines.reduce((total, item) => total + item.quantity, 0);
   const subtotal = lines.reduce((total, item) => total + productPrice(item.product) * item.quantity, 0);
   elements.cartCount.textContent = count;
+  if (elements.navCartCount) elements.navCartCount.textContent = count;
   elements.drawerCount.textContent = `(${count})`;
   elements.cartSubtotal.textContent = formatPrice(subtotal);
+  const cartDelivery = getCartDelivery();
+  elements.cartDelivery.textContent = cartDelivery === null ? "Choose county" : formatPrice(cartDelivery);
+  elements.cartTotal.textContent = formatPrice(subtotal + (cartDelivery || 0));
   elements.cartItems.replaceChildren(...lines.map(item => {
     const row = document.createElement("article");
     row.className = "cart-line";
@@ -574,6 +772,12 @@ function renderCart() {
   elements.cartEmpty.classList.toggle("is-visible", lines.length === 0);
   elements.drawerFooter.classList.toggle("is-empty", lines.length === 0);
   elements.cartItems.hidden = lines.length === 0;
+  updateCheckoutTotals();
+}
+
+function getCartDelivery() {
+  const zone = checkoutZones.find(item => item.county_name === elements.cartCounty.value);
+  return zone ? Number(zone.fee) : null;
 }
 
 function updateCartItem(key, action) {
@@ -598,20 +802,11 @@ function updateCartItem(key, action) {
 }
 
 function openCart() {
-  elements.overlay.hidden = false;
-  elements.drawer.classList.add("is-open");
-  elements.drawer.setAttribute("aria-hidden", "false");
-  document.body.classList.add("has-panel");
-  document.querySelector("#closeCart").focus();
+  elements.drawer.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function closeCart() {
-  elements.drawer.classList.remove("is-open");
-  elements.drawer.setAttribute("aria-hidden", "true");
-  if (!elements.dialog.open) {
-    elements.overlay.hidden = true;
-    document.body.classList.remove("has-panel");
-  }
+  document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function showToast(message) {
@@ -644,13 +839,16 @@ function updateShopStatus() {
   const open = totalMinutes >= opensAt && totalMinutes < closesAt;
   const status = document.querySelector("#shopStatus");
   const dot = document.querySelector("#shopStatusDot");
-  status.textContent = open
-    ? `We’re open · ${openLabel} EAT`
-    : totalMinutes < opensAt
-      ? `We open at ${openLabel.split("–")[0]} EAT`
-      : `We’re closed · back at ${openLabel.split("–")[0]} EAT`;
-  dot.classList.toggle("is-closed", !open);
+  if (status) {
+    status.textContent = open
+      ? `We’re open · ${openLabel} EAT`
+      : totalMinutes < opensAt
+        ? `We open at ${openLabel.split("–")[0]} EAT`
+        : `We’re closed · back at ${openLabel.split("–")[0]} EAT`;
+  }
+  if (dot) dot.classList.toggle("is-closed", !open);
   document.querySelector("#footerShopStatus").textContent = open ? `Open now · ${openLabel} EAT` : `Shop hours: ${openLabel} EAT`;
+  document.querySelector("#contactHours").textContent = `${openLabel} EAT`;
 }
 
 function clearFilters() {
@@ -661,6 +859,7 @@ function clearFilters() {
   elements.price.value = "30000";
   elements.priceLabel.textContent = formatPrice(30000);
   elements.search.value = "";
+  elements.shopSearch.value = "";
   elements.sort.value = "featured";
   if (activeCollection === "wishlist" && wishlist.length === 0) activeCollection = "all";
   renderProducts();
@@ -689,6 +888,7 @@ async function init() {
     console.error("KICKVERSE could not load checkout zones.", error);
   }
   populateFilters();
+  renderCatalogHighlights();
   renderProducts();
   renderCart();
   updateWishlistCount();
@@ -696,7 +896,11 @@ async function init() {
   document.querySelector("#currentYear").textContent = new Date().getFullYear();
 
   [elements.category, elements.gender, elements.brand, elements.size, elements.sort].forEach(control => control.addEventListener("change", renderProducts));
-  elements.search.addEventListener("input", renderProducts);
+  [elements.search, elements.shopSearch].forEach(input => input.addEventListener("input", event => {
+    const otherSearch = event.currentTarget === elements.search ? elements.shopSearch : elements.search;
+    otherSearch.value = event.currentTarget.value;
+    renderProducts();
+  }));
   elements.price.addEventListener("input", () => {
     elements.priceLabel.textContent = formatPrice(elements.price.value);
     renderProducts();
@@ -705,7 +909,42 @@ async function init() {
   document.querySelector("#clearFilters").addEventListener("click", clearFilters);
   document.querySelector("#emptyClear").addEventListener("click", clearFilters);
   document.querySelectorAll("[data-quick-filter]").forEach(link => link.addEventListener("click", handleQuickFilter));
+  document.querySelectorAll("[data-show-all-brands]").forEach(link => link.addEventListener("click", showAllBrands));
   document.querySelector("#wishlistShortcut").addEventListener("click", () => setCollection("wishlist"));
+  document.querySelector("#brandCards").addEventListener("click", event => {
+    const brandCard = event.target.closest("[data-brand-choice]");
+    if (brandCard) chooseBrand(brandCard.dataset.brandChoice);
+  });
+  document.querySelector("#showAllBrands").addEventListener("click", () => {
+    showAllBrands();
+    document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.querySelector("#heroPrev").addEventListener("click", () => showHeroSlide(heroProductIndex - 1));
+  document.querySelector("#heroNext").addEventListener("click", () => showHeroSlide(heroProductIndex + 1));
+  document.querySelector("#dismissDeliveryNotice").addEventListener("click", () => {
+    document.querySelector("#deliveryNotice").hidden = true;
+  });
+  document.querySelector("#featuredTrack").addEventListener("click", event => {
+    const productButton = event.target.closest("[data-product]");
+    if (productButton) openProduct(productButton.dataset.product);
+  });
+  document.querySelector("#categoryCards").addEventListener("click", event => {
+    const categoryCard = event.target.closest("[data-category-choice]");
+    if (!categoryCard) return;
+    elements.category.value = categoryCard.dataset.categoryChoice;
+    activeCollection = "all";
+    renderProducts();
+    document.querySelector("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.querySelector("#navCategoryLinks").addEventListener("click", event => {
+    const categoryLink = event.target.closest("[data-category-choice]");
+    if (!categoryLink) return;
+    elements.category.value = categoryLink.dataset.categoryChoice;
+    activeCollection = "all";
+    renderProducts();
+    document.querySelector("#mainNav").classList.remove("is-open");
+    document.querySelector("#menuToggle").setAttribute("aria-expanded", "false");
+  });
   document.querySelector("#productGrid").addEventListener("click", event => {
     const wishButton = event.target.closest("[data-wishlist]");
     if (wishButton) {
@@ -743,7 +982,6 @@ async function init() {
 
   document.querySelector("#openCart").addEventListener("click", openCart);
   document.querySelector("#closeCart").addEventListener("click", closeCart);
-  document.querySelector("#continueShopping").addEventListener("click", closeCart);
   elements.overlay.addEventListener("click", closeCart);
   elements.cartItems.addEventListener("click", event => {
     const actionButton = event.target.closest("[data-cart-action]");
@@ -755,8 +993,15 @@ async function init() {
   });
   document.querySelector("#openCheckout").addEventListener("click", openCheckout);
   document.querySelector("#closeCheckout").addEventListener("click", closeCheckout);
-  elements.checkoutDialog.addEventListener("close", () => document.body.classList.remove("has-panel"));
-  elements.checkoutCounty.addEventListener("change", updateCheckoutTotals);
+  elements.checkoutCounty.addEventListener("change", () => {
+    elements.cartCounty.value = elements.checkoutCounty.value;
+    renderCart();
+  });
+  elements.cartCounty.addEventListener("change", () => {
+    elements.checkoutCounty.value = elements.cartCounty.value;
+    updateCheckoutTotals();
+    renderCart();
+  });
   elements.checkoutForm.addEventListener("submit", async event => {
     event.preventDefault();
     const client = getSupabaseClient();
