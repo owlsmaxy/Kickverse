@@ -130,6 +130,11 @@ let activeCollection = "all";
 let selectedProductId = null;
 let selectedVariant = null;
 let toastTimeout;
+let checkoutZones = [];
+let checkoutWhatsApp = "254142914469";
+let supabaseClient = null;
+let checkoutOpensAt = "09:00";
+let checkoutClosesAt = "21:00";
 
 const elements = {
   grid: document.querySelector("#productGrid"),
@@ -156,6 +161,14 @@ const elements = {
   overlay: document.querySelector("#overlay"),
   dialog: document.querySelector("#productDialog"),
   detail: document.querySelector("#productDetail"),
+  checkoutDialog: document.querySelector("#checkoutDialog"),
+  checkoutForm: document.querySelector("#checkoutForm"),
+  checkoutCounty: document.querySelector("#checkoutCounty"),
+  checkoutItems: document.querySelector("#checkoutItems"),
+  checkoutSubtotal: document.querySelector("#checkoutSubtotal"),
+  checkoutDelivery: document.querySelector("#checkoutDelivery"),
+  checkoutTotal: document.querySelector("#checkoutTotal"),
+  placeOrderButton: document.querySelector("#placeOrderButton"),
   toast: document.querySelector("#toast")
 };
 
@@ -246,6 +259,92 @@ async function loadSupabaseProducts() {
 
 function formatPrice(value) {
   return `KSh ${Number(value).toLocaleString("en-KE")}`;
+}
+
+function getSupabaseClient() {
+  if (!isSupabaseConfigured()) return null;
+  if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(
+      window.KICKVERSE_CONFIG.supabaseUrl,
+      window.KICKVERSE_CONFIG.supabaseAnonKey
+    );
+  }
+  return supabaseClient;
+}
+
+async function loadCheckoutData() {
+  const client = getSupabaseClient();
+  if (!client) {
+    checkoutZones = [
+      { county_name: "Nairobi", fee: 350, is_available: true },
+      { county_name: "Mombasa", fee: 600, is_available: true }
+    ];
+    return;
+  }
+  const [zonesResult, settingsResult] = await Promise.all([
+    client.from("delivery_zones").select("county_name,fee,is_available").eq("is_available", true).order("county_name"),
+    client.from("site_settings").select("setting_key,setting_value").in("setting_key", ["whatsapp_number", "opening_hours"])
+  ]);
+  if (zonesResult.error) throw zonesResult.error;
+  if (settingsResult.error) throw settingsResult.error;
+  checkoutZones = zonesResult.data || [];
+  const whatsapp = (settingsResult.data || []).find(row => row.setting_key === "whatsapp_number");
+  if (typeof whatsapp?.setting_value === "string") {
+    checkoutWhatsApp = whatsapp.setting_value.replace(/\D/g, "") || checkoutWhatsApp;
+  }
+  const hours = (settingsResult.data || []).find(row => row.setting_key === "opening_hours");
+  if (hours?.setting_value && typeof hours.setting_value === "object") {
+    checkoutOpensAt = hours.setting_value.open || checkoutOpensAt;
+    checkoutClosesAt = hours.setting_value.close || checkoutClosesAt;
+  }
+}
+
+function renderCheckout() {
+  const lines = getCartLines();
+  const subtotal = lines.reduce((total, item) => total + productPrice(item.product) * item.quantity, 0);
+  elements.checkoutItems.innerHTML = lines.map(item => `
+    <div class="checkout-order-line">
+      <div><strong>${escapeHtml(item.product.name)}</strong><span>Size ${escapeHtml(item.size)} · ${escapeHtml(item.color)} × ${escapeHtml(item.quantity)}</span></div>
+      <b>${formatPrice(productPrice(item.product) * item.quantity)}</b>
+    </div>
+  `).join("");
+  elements.checkoutSubtotal.textContent = formatPrice(subtotal);
+  updateCheckoutTotals();
+  elements.checkoutCounty.innerHTML = '<option value="">Choose county</option>' + checkoutZones.map(zone =>
+    `<option value="${escapeHtml(zone.county_name)}">${escapeHtml(zone.county_name)}</option>`
+  ).join("");
+}
+
+function getCheckoutDelivery() {
+  const zone = checkoutZones.find(item => item.county_name === elements.checkoutCounty.value);
+  return zone ? Number(zone.fee) : null;
+}
+
+function updateCheckoutTotals() {
+  const subtotal = getCartLines().reduce((total, item) => total + productPrice(item.product) * item.quantity, 0);
+  const delivery = getCheckoutDelivery();
+  elements.checkoutDelivery.textContent = delivery === null ? "Choose county" : formatPrice(delivery);
+  elements.checkoutTotal.textContent = delivery === null ? formatPrice(subtotal) : formatPrice(subtotal + delivery);
+}
+
+function openCheckout() {
+  if (!getCartLines().length) {
+    showToast("Your bag is empty.");
+    return;
+  }
+  if (!isSupabaseConfigured()) {
+    showToast("Configure Supabase before placing a live order.");
+    return;
+  }
+  renderCheckout();
+  elements.checkoutDialog.showModal();
+  document.body.classList.add("has-panel");
+}
+
+function closeCheckout() {
+  if (elements.checkoutDialog.open) elements.checkoutDialog.close();
+  document.body.classList.remove("has-panel");
 }
 
 function setImageFallback(image) {
@@ -529,14 +628,29 @@ function updateShopStatus() {
   const hour = Number(nowParts.find(part => part.type === "hour").value);
   const minute = Number(nowParts.find(part => part.type === "minute").value);
   const totalMinutes = hour * 60 + minute;
-  const opensAt = 9 * 60;
-  const closesAt = 21 * 60;
+  const parseTime = value => {
+    const [rawHour, rawMinute] = String(value).split(":").map(Number);
+    return (rawHour || 0) * 60 + (rawMinute || 0);
+  };
+  const opensAt = parseTime(checkoutOpensAt);
+  const closesAt = parseTime(checkoutClosesAt);
+  const formatHour = value => {
+    const [rawHour, rawMinute] = String(value).split(":").map(Number);
+    const hour = rawHour % 12 || 12;
+    const minute = Number.isFinite(rawMinute) && rawMinute ? `:${String(rawMinute).padStart(2, "0")}` : "";
+    return `${hour}${minute}${rawHour >= 12 ? "pm" : "am"}`;
+  };
+  const openLabel = `${formatHour(checkoutOpensAt)}–${formatHour(checkoutClosesAt)}`;
   const open = totalMinutes >= opensAt && totalMinutes < closesAt;
   const status = document.querySelector("#shopStatus");
   const dot = document.querySelector("#shopStatusDot");
-  status.textContent = open ? "We’re open · 9am–9pm EAT" : totalMinutes < opensAt ? "We open at 9am EAT" : "We’re closed · back at 9am EAT";
+  status.textContent = open
+    ? `We’re open · ${openLabel} EAT`
+    : totalMinutes < opensAt
+      ? `We open at ${openLabel.split("–")[0]} EAT`
+      : `We’re closed · back at ${openLabel.split("–")[0]} EAT`;
   dot.classList.toggle("is-closed", !open);
-  document.querySelector("#footerShopStatus").textContent = open ? "Open now · 9am–9pm EAT" : "Shop hours: 9am–9pm EAT";
+  document.querySelector("#footerShopStatus").textContent = open ? `Open now · ${openLabel} EAT` : `Shop hours: ${openLabel} EAT`;
 }
 
 function clearFilters() {
@@ -568,6 +682,11 @@ async function init() {
     console.error("KICKVERSE could not load the Supabase catalog.", error);
     products = [];
     showCatalogNotice("The live catalog could not be loaded. Check config.js, then verify schema.sql and seed.sql were run in Supabase. Open the browser console for details.", "error");
+  }
+  try {
+    await loadCheckoutData();
+  } catch (error) {
+    console.error("KICKVERSE could not load checkout zones.", error);
   }
   populateFilters();
   renderProducts();
@@ -633,6 +752,84 @@ async function init() {
   document.querySelector("#clearCart").addEventListener("click", () => {
     cart = [];
     saveCart();
+  });
+  document.querySelector("#openCheckout").addEventListener("click", openCheckout);
+  document.querySelector("#closeCheckout").addEventListener("click", closeCheckout);
+  elements.checkoutDialog.addEventListener("close", () => document.body.classList.remove("has-panel"));
+  elements.checkoutCounty.addEventListener("change", updateCheckoutTotals);
+  elements.checkoutForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const client = getSupabaseClient();
+    if (!client) {
+      showToast("Configure Supabase before placing a live order.");
+      return;
+    }
+    const lines = getCartLines();
+    const items = lines.map(item => ({
+      variant_id: item.variant?.id,
+      quantity: item.quantity
+    })).filter(item => item.variant_id);
+    if (!items.length) {
+      showToast("This cart contains unavailable demo items. Reload the live catalog.");
+      return;
+    }
+    const name = document.querySelector("#checkoutName").value.trim();
+    const phone = document.querySelector("#checkoutPhone").value.trim();
+    const county = elements.checkoutCounty.value;
+    const address = document.querySelector("#checkoutAddress").value.trim();
+    const notes = document.querySelector("#checkoutNotes").value.trim();
+    if (!county) {
+      showToast("Choose a delivery county.");
+      return;
+    }
+    elements.placeOrderButton.disabled = true;
+    elements.placeOrderButton.textContent = "Saving order…";
+    try {
+      const { data: orderId, error } = await client.rpc("place_order", {
+        p_customer_name: name,
+        p_phone: phone,
+        p_county: county,
+        p_delivery_address: address,
+        p_notes: notes,
+        p_items: items
+      });
+      if (error) throw error;
+
+      const subtotal = lines.reduce((total, item) => total + productPrice(item.product) * item.quantity, 0);
+      const delivery = getCheckoutDelivery() || 0;
+      const total = subtotal + delivery;
+      const itemLines = lines.map(item =>
+        `• ${item.product.name} — ${item.size}/${item.color} × ${item.quantity} — ${formatPrice(productPrice(item.product) * item.quantity)}`
+      ).join("\n");
+      const message = [
+        "Hello KICKVERSE, I want to place an order.",
+        `Order: #${String(orderId).slice(0, 8).toUpperCase()}`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `County: ${county}`,
+        `Address: ${address}`,
+        notes ? `Notes: ${notes}` : null,
+        "",
+        "Items:",
+        itemLines,
+        "",
+        `Subtotal: ${formatPrice(subtotal)}`,
+        `Delivery fee: ${formatPrice(delivery)}`,
+        `Total: ${formatPrice(total)}`
+      ].filter(part => part !== null).join("\n");
+
+      cart = [];
+      saveCart();
+      closeCheckout();
+      window.open(`https://wa.me/${checkoutWhatsApp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      showToast("Order saved. WhatsApp is opening.");
+    } catch (error) {
+      console.error("KICKVERSE checkout failed.", error);
+      showToast(error.message || "The order could not be placed. Please try again.");
+    } finally {
+      elements.placeOrderButton.disabled = false;
+      elements.placeOrderButton.textContent = "Place order & open WhatsApp";
+    }
   });
 
   const menuToggle = document.querySelector("#menuToggle");

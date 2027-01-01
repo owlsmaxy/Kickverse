@@ -160,9 +160,32 @@
       <button type="button" class="clear-cart" id="clearCart">Clear bag</button>
       <div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">KSh 0</strong></div>
       <p>Delivery is calculated at checkout.</p>
-      <button type="button" class="button button-blue checkout-placeholder" disabled>Checkout opens in the next stage</button>
+      <button type="button" class="button button-blue" id="openCheckout">Proceed to checkout</button>
     </div>
   </aside>
+
+  <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <button class="close-button dialog-close" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+    <form id="checkoutForm">
+      <div class="checkout-heading"><p class="eyebrow">Secure checkout</p><h2 id="checkoutTitle">Where should<br>we send <em>your pair?</em></h2></div>
+      <div class="checkout-layout">
+        <div class="checkout-fields">
+          <label for="checkoutName">Full name<input id="checkoutName" name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required></label>
+          <label for="checkoutPhone">Phone number<input id="checkoutPhone" name="phone" type="tel" inputmode="tel" minlength="9" maxlength="18" autocomplete="tel" placeholder="2547XXXXXXXX" required></label>
+          <label for="checkoutCounty">County<select id="checkoutCounty" name="county" required><option value="">Loading counties…</option></select></label>
+          <label for="checkoutAddress">Delivery address<textarea id="checkoutAddress" name="address" minlength="5" maxlength="400" autocomplete="street-address" required></textarea></label>
+          <label for="checkoutNotes">Order notes <span>(optional)</span><textarea id="checkoutNotes" name="notes" maxlength="1000"></textarea></label>
+        </div>
+        <aside class="checkout-summary" aria-label="Order summary">
+          <h3>Your order</h3>
+          <div id="checkoutItems"></div>
+          <div class="checkout-totals"><div><span>Subtotal</span><strong id="checkoutSubtotal">KSh 0</strong></div><div><span>Delivery</span><strong id="checkoutDelivery">Choose county</strong></div><div class="checkout-total"><span>Total</span><strong id="checkoutTotal">KSh 0</strong></div></div>
+          <button class="button button-blue checkout-submit" id="placeOrderButton" type="submit">Place order &amp; open WhatsApp</button>
+          <p class="checkout-security">Your order is saved securely by Supabase before WhatsApp opens.</p>
+        </aside>
+      </div>
+    </form>
+  </dialog>
 
   <dialog class="product-dialog" id="productDialog" aria-labelledby="dialogProductName">
     <button class="close-button dialog-close" id="closeProductDialog" type="button" aria-label="Close product details">×</button>

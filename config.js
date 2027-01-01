@@ -1,6 +1,6 @@
 "use strict";
 
 window.KICKVERSE_CONFIG = Object.freeze({
-  supabaseUrl: "YOUR_SUPABASE_PROJECT_URL",
-  supabaseAnonKey: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+  supabaseUrl: "https://vuadtiivirqjzejxmdhm.supabase.co",
+  supabaseAnonKey: "sb_publishable_jeGtIeAt6RafIMg_cdNjqw_aPF8tXUZ"
 });

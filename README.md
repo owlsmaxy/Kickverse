@@ -36,10 +36,14 @@ The starter county fees in `seed.sql` are examples (Nairobi KSh 350, other count
 
 Typography uses a shared rem-based scale in `styles.css`, with responsive tokens for the display and section headings.
 
-## Stage 3 — Admin dashboard (ready for your test)
+## Stage 3 — Admin dashboard
 
 Open `admin.html` in Live Server. Sign in with the Auth account that you added to `admin_users`; the page has no sign-up flow and verifies the allowlist before showing the dashboard. The dashboard can edit products, photos, variants and stock, manage brands/categories, update order status, edit county fees and availability, and update WhatsApp/opening-hour settings. Product CSV imports show a validation preview before writes; exports include one row per variant.
 
 The app only uses the public key in `config.js`. Supabase RLS remains the authority for writes; hiding the dashboard is not treated as an access control. If Supabase is still using placeholders, the admin sign-in screen will explain that setup is needed. The dashboard layout, placeholder-config state, storefront product selection, cart, and mobile overflow were checked locally. Live sign-in, database writes, Storage uploads, RLS behaviour, and order-status stock updates still need a configured Supabase project and admin account to test.
 
-Checkout and WhatsApp order creation from the customer storefront are not implemented yet; they are the next stage after you test this dashboard.
+## Stage 4 — Checkout
+
+The storefront bag now opens a complete checkout form for name, phone, county, delivery address and notes. Available counties and fees are loaded from Supabase. Submitting calls `place_order`, which validates stock and county availability, calculates prices and delivery from database rows, and creates the order and order items atomically.
+
+After Supabase saves the order, the browser opens WhatsApp with the item sizes, colours, quantities, delivery fee and total. The local bag is cleared only after the database call succeeds. Stock is not reduced at checkout; it is reduced by `admin_update_order_status` when an admin confirms the order.
