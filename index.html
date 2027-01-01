@@ -3,43 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Find your next pair at KICKVERSE. Fresh sneakers and shoes, delivered across Kenya.">
-  <title>KICKVERSE — Find Your Next Pair</title>
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="Shop your next pair at KICKVERSE. Shoes and sneakers with delivery across Kenya.">
+  <title>KICKVERSE — Step Up Your Style</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Manrope:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="announcement">Free delivery in Nairobi on orders over KSh 10,000 <span aria-hidden="true">✦</span> Nationwide delivery</div>
+  <div class="announcement" id="deliveryNotice">
+    <span class="delivery-notice-copy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V4h7l11 11-7 7L3 11Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg>
+      Delivery across Kenya · county fees shown at checkout
+    </span>
+    <button class="notice-close" id="dismissDeliveryNotice" type="button" aria-label="Dismiss delivery notice">×</button>
+  </div>
 
   <header class="site-header">
-    <a class="brand" href="#" aria-label="KICKVERSE home">KICK<span>VERSE</span><i>.</i></a>
     <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+    <a class="brand-lockup" href="#" aria-label="KICKVERSE home">
+      <svg class="brand-shoe-mark" viewBox="0 0 104 64" aria-hidden="true">
+        <path d="M8 39c7-2 14-8 20-19l7-12 8 4 5 15 13 5 8-7 8 4 5 10 12 5c5 2 7 6 6 11H13c-7 0-10-7-5-16Z"></path>
+        <path d="m30 25 14 2m-11 4 16 2m-20 3 19 2m4-22 8 11m-2 27 9-12 8 4 7 8"></path>
+        <path d="M7 47c20 4 52 4 93 0"></path>
+      </svg>
+      <span class="brand">Kick<span>Verse</span></span>
+    </a>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#shop">Shop all</a>
-      <a href="#shop" data-quick-filter="new">New arrivals</a>
-      <a href="#shop" data-quick-filter="sale">On sale</a>
-      <a href="#sizeGuide" class="size-guide-link">Size guide</a>
+      <a href="#" class="is-current"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path></svg>Home</a>
+      <details class="shop-dropdown">
+        <summary>Shop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+        <div class="shop-dropdown-menu" id="navCategoryLinks"><a href="#shop">Shop all</a></div>
+      </details>
+      <a href="#brands" data-show-all-brands><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Brands</a>
+      <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7" r="3.5"></circle><path d="M17 11a3.5 3.5 0 0 0 0-7m4 16v-1.5a4 4 0 0 0-3-3.9"></path></svg>About</a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>Contact</a>
     </nav>
+    <label class="search-box header-search" for="searchInput">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      <input id="searchInput" type="search" placeholder="Search sneakers..." autocomplete="off">
+    </label>
     <div class="header-actions">
-      <label class="search-box" for="searchInput">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-        <input id="searchInput" type="search" placeholder="Search shoes..." autocomplete="off">
-      </label>
       <button class="icon-button wishlist-shortcut" id="wishlistShortcut" type="button" aria-label="Show wishlist">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.8 2.2Z"></path></svg>
         <span class="wishlist-count" id="wishlistCount">0</span>
       </button>
-      <button class="cart-button" id="openCart" type="button" aria-label="Open shopping bag">
+      <a class="account-link" href="admin.html" aria-label="Admin account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+      </a>
+      <button class="cart-button" id="openCart" type="button" aria-label="View shopping cart">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
-        <span>Bag</span><b id="cartCount">0</b>
+        <span class="visually-hidden">Cart</span><b id="cartCount">0</b>
       </button>
     </div>
   </header>
@@ -47,146 +67,190 @@
   <main>
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Your style. Your stride.</p>
-        <h1 id="heroTitle">Make every<br>step <em>count.</em></h1>
-        <p class="hero-description">The pairs you’ve been looking for, from everyday essentials to your next big move.</p>
-        <a class="button button-blue" href="#shop">Shop the collection <span aria-hidden="true">↗</span></a>
-        <div class="hero-footnote"><span class="status-dot" id="shopStatusDot"></span><span id="shopStatus">Checking shop hours…</span></div>
+        <p class="hero-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 5 13h5l-.8 9L19 10h-5l-.8-8Z"></path></svg> Step Up Your Style</p>
+        <h1 id="heroTitle"><span>KickVerse</span><em>Sneakers</em></h1>
+        <p class="hero-description">Premium sneakers. Unbeatable style.<br>Shop the best brands, all in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-blue" href="#shop">Shop Now <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="#brands" data-show-all-brands><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Browse Brands</a>
+        </div>
+        <div class="hero-benefits">
+          <div class="hero-benefit">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 10h19v16H3zM22 16h6l6 6v4H22z"></path><circle cx="10" cy="28" r="3"></circle><circle cx="28" cy="28" r="3"></circle><path d="M25 16v6h9M6 14h10"></path></svg>
+            <span><strong>Fast Delivery</strong><small>Across Kenya</small></span>
+          </div>
+          <i class="benefit-divider" aria-hidden="true"></i>
+          <div class="hero-benefit">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 5 8v9c0 8 5.5 13.2 13 16 7.5-2.8 13-8 13-16V8L18 3Z"></path><path d="m12 18 4 4 8-9"></path></svg>
+            <span><strong>Easy Ordering</strong><small>Order on WhatsApp</small></span>
+          </div>
+          <i class="benefit-divider" aria-hidden="true"></i>
+          <div class="hero-benefit">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 19v-3a12 12 0 0 1 24 0v3"></path><path d="M6 18H3v9h7v-9H6Zm24 0h3v9h-7v-9h4Zm-7 10a5 5 0 0 1-5 4h-3"></path></svg>
+            <span><strong>WhatsApp Support</strong><small>During shop hours</small></span>
+          </div>
+        </div>
       </div>
-      <div class="hero-visual">
+      <div class="hero-visual" aria-label="Featured KICKVERSE sneaker">
+        <div class="hero-smoke" aria-hidden="true"></div>
+        <span class="hero-outline" aria-hidden="true">KICKVERSE</span>
+        <div class="hero-platform" aria-hidden="true"></div>
         <div class="hero-image-wrap">
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Bold red athletic sneaker" fetchpriority="high">
-          <div class="hero-sticker"><span>STEP<br>INTO<br>YOUR<br><strong>VERSE.</strong></span></div>
+          <svg class="hero-shoe-placeholder" id="heroShoePlaceholder" viewBox="0 0 760 440" aria-hidden="true">
+            <defs>
+              <linearGradient id="placeholder-upper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fbff"></stop><stop offset=".45" stop-color="#197cff"></stop><stop offset="1" stop-color="#07142a"></stop></linearGradient>
+              <linearGradient id="placeholder-sole" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#8ebfff"></stop></linearGradient>
+            </defs>
+            <path d="M151 258 238 223l73-137 91 29 32 91 119 27 73-43 50 24 30 68 61 24c26 10 37 26 35 48H119c-39 0-50-31-26-57l58-39Z" fill="url(#placeholder-upper)" stroke="#d7eaff" stroke-width="9" stroke-linejoin="round"></path>
+            <path d="m228 225 48 10 61-103m-85 112 72 8 54-91m-94 99 84 7 44-81m-30-93 53 24 31 72m-15 80 37-54 76 18 61 39" fill="none" stroke="#07111f" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="m260 237 88-5m-103 29 91-5m-104 29 92-4" stroke="#fff" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M99 315c105 22 367 34 651 6 31-3 53 6 67 22l14 20c-250 46-534 52-704 18-51-10-69-37-28-66Z" fill="url(#placeholder-sole)" stroke="#e9f4ff" stroke-width="8"></path>
+            <path d="M105 354c198 34 479 31 713-2" fill="none" stroke="#0a7cff" stroke-width="12"></path>
+          </svg>
+          <img id="heroProductImage" src="images/hero-shoe.png" alt="Featured KICKVERSE sneaker" fetchpriority="high" hidden>
         </div>
-        <div class="hero-caption"><span>01 / 04</span><span>Move your own way</span></div>
+        <span class="hero-script" aria-hidden="true">Dream It.<br>Wear It.</span>
+        <span id="heroProductCaption" class="visually-hidden">Featured KICKVERSE sneaker</span>
+        <span id="heroSlideCount" class="visually-hidden" aria-live="polite">01 / 01</span>
       </div>
-      <div class="hero-index" aria-hidden="true">K.V / 001</div>
+      <button id="heroPrev" class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous featured shoe">‹</button>
+      <button id="heroNext" class="hero-arrow hero-arrow-next" type="button" aria-label="Next featured shoe">›</button>
     </section>
 
-    <section class="trust-strip" aria-label="Our service highlights">
-      <div><span class="trust-icon">↗</span><span>Delivery across Kenya</span></div>
-      <div><span class="trust-icon">✓</span><span>Authentic kicks, always</span></div>
-      <div><span class="trust-icon">♡</span><span>Made for your everyday</span></div>
+    <section class="brands-section section-pad" id="brands" aria-labelledby="brandsTitle">
+      <div class="brands-heading">
+        <div><p class="eyebrow">Find your favourites</p><h2 id="brandsTitle">Popular Brands</h2></div>
+        <button class="text-button" type="button" data-show-all-brands>View All Brands <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="brand-grid" id="brandCards">
+        <button class="brand-card" type="button" data-brand-choice="Nike" aria-pressed="false"><span>Nike</span></button>
+        <button class="brand-card" type="button" data-brand-choice="Adidas" aria-pressed="false"><span>Adidas</span></button>
+        <button class="brand-card" type="button" data-brand-choice="Jordan" aria-pressed="false"><span>Jordan</span></button>
+        <button class="brand-card" type="button" data-brand-choice="Puma" aria-pressed="false"><span>Puma</span></button>
+        <button class="brand-card" type="button" data-brand-choice="New Balance" aria-pressed="false"><span>New Balance</span></button>
+        <button class="brand-card" type="button" data-brand-choice="Vans" aria-pressed="false"><span>Vans</span></button>
+        <button class="brand-card" type="button" data-brand-choice="Converse" aria-pressed="false"><span>Converse</span></button>
+        <button class="brand-card" type="button" data-brand-choice="ASICS" aria-pressed="false"><span>ASICS</span></button>
+      </div>
     </section>
 
-    <section class="shop-section" id="shop">
+    <section class="benefit-ribbon" aria-label="KICKVERSE benefits">
+      <span>Made for your everyday</span><i aria-hidden="true">✦</i><span>Delivery across Kenya</span><i aria-hidden="true">✦</i><span>Shop your way</span><i aria-hidden="true">✦</i><span>Move with confidence</span>
+    </section>
+
+    <section class="category-section section-pad" id="categories">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">The KICKVERSE edit</p>
-          <h2>Find your <em>pair.</em></h2>
-        </div>
+        <div><p class="eyebrow">Find your kind of shoe</p><h2>Shop by <em>category.</em></h2></div>
+        <a class="text-button" href="#shop">See all products <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="category-grid" id="categoryCards"><p class="catalog-loading">Loading categories…</p></div>
+    </section>
+
+    <section class="featured-section" aria-label="Featured shoes">
+      <div class="featured-heading"><p class="eyebrow">A few pairs to get you going</p><a class="button button-outline" href="#shop">Explore the full shop <span aria-hidden="true">↗</span></a></div>
+      <div class="featured-window"><div class="featured-track" id="featuredTrack"><p class="catalog-loading">Loading featured shoes…</p></div></div>
+    </section>
+
+    <section class="why-section section-pad" id="whyChoose">
+      <div class="section-heading"><div><p class="eyebrow">A little more than a shoe shop</p><h2>Why choose <em>KICKVERSE?</em></h2></div><p class="section-intro">The right pair should feel good from the first step to the last.</p></div>
+      <div class="why-grid">
+        <article class="why-card"><span class="why-icon">01</span><h3>Authentic kicks</h3><p>Thoughtful picks across the styles and categories in our collection.</p></article>
+        <article class="why-card"><span class="why-icon">02</span><h3>Easy ordering</h3><p>Choose your size and colour, then finish your order through WhatsApp.</p></article>
+        <article class="why-card"><span class="why-icon">03</span><h3>Fair prices</h3><p>Clear KSh pricing, with current discounts shown right on each pair.</p></article>
+        <article class="why-card"><span class="why-icon">04</span><h3>Customer support</h3><p>Have a question? Reach the KICKVERSE team by phone or WhatsApp.</p></article>
+      </div>
+    </section>
+
+    <section class="offer-section" aria-label="Current shoe offers">
+      <div class="offer-copy"><p class="eyebrow">A fresh find for less</p><h2 id="offerTitle">Good pairs.<br><em>Good moves.</em></h2><p id="offerDescription">Explore shoes currently marked down in the KICKVERSE collection.</p><a class="button button-blue" href="#shop" data-quick-filter="sale">Shop Now <span aria-hidden="true">↗</span></a></div>
+      <div class="offer-product" id="offerProduct"><span class="offer-spark" aria-hidden="true">✳</span></div>
+    </section>
+
+    <section class="shop-section section-pad" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">The full KICKVERSE collection</p><h2 id="productGridTitle">Find your <em>pair.</em></h2><button class="show-all-brands" id="showAllBrands" type="button" hidden>Show all</button></div>
         <button class="text-button" id="clearFilters" type="button">Clear filters <span aria-hidden="true">↗</span></button>
       </div>
-
+      <label class="shop-search" for="shopSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="shopSearchInput" type="search" placeholder="Search by shoe or brand..." autocomplete="off"></label>
       <div class="collection-tabs" role="group" aria-label="Quick product collections">
         <button class="collection-tab is-active" data-quick-filter="all" type="button">All shoes</button>
         <button class="collection-tab" data-quick-filter="new" type="button">New arrivals <span>NEW</span></button>
         <button class="collection-tab" data-quick-filter="sale" type="button">On sale</button>
         <button class="collection-tab" data-quick-filter="wishlist" type="button">My wishlist <span id="wishlistTabCount">0</span></button>
       </div>
-
       <div class="shop-layout">
         <aside class="filters" aria-label="Product filters">
-          <div class="filter-heading"><h3>Filters</h3><button type="button" id="mobileFilterClose" aria-label="Close filters">×</button></div>
-          <label class="filter-field" for="categoryFilter">Category
-            <select id="categoryFilter"><option value="">All categories</option></select>
-          </label>
-          <label class="filter-field" for="genderFilter">Shop for
-            <select id="genderFilter">
-              <option value="">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option>
-            </select>
-          </label>
-          <label class="filter-field" for="brandFilter">Brand
-            <select id="brandFilter"><option value="">All brands</option></select>
-          </label>
-          <label class="filter-field" for="sizeFilter">Size
-            <select id="sizeFilter"><option value="">All sizes</option></select>
-          </label>
-          <div class="filter-field price-filter">
-            <label for="priceFilter">Maximum price <strong id="priceLabel">KSh 30,000</strong></label>
-            <input id="priceFilter" type="range" min="3000" max="30000" step="500" value="30000">
-            <div class="range-ends"><span>KSh 3,000</span><span>KSh 30,000</span></div>
-          </div>
+          <div class="filter-heading"><h3>Filter products</h3><button type="button" id="mobileFilterClose" aria-label="Close filters">×</button></div>
+          <label class="filter-field" for="categoryFilter">Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+          <label class="filter-field" for="genderFilter">Shop for<select id="genderFilter"><option value="">Everyone</option><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option></select></label>
+          <label class="filter-field" for="brandFilter">Brand<select id="brandFilter"><option value="">All brands</option></select></label>
+          <label class="filter-field" for="sizeFilter">EU size<select id="sizeFilter"><option value="">All sizes</option></select></label>
+          <div class="filter-field price-filter"><label for="priceFilter">Maximum price <strong id="priceLabel">KSh 30,000</strong></label><input id="priceFilter" type="range" min="3000" max="30000" step="500" value="30000"><div class="range-ends"><span>KSh 3,000</span><span>KSh 30,000</span></div></div>
           <button type="button" class="button button-outline filter-apply" id="applyFilters">Show results</button>
         </aside>
         <div class="products-area">
-          <div class="results-bar">
-            <span id="resultsCount" aria-live="polite">Showing shoes</span>
-            <button type="button" class="filter-open" id="mobileFilterOpen">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"></path></svg> Filter &amp; sort
-            </button>
-            <label class="sort-select" for="sortFilter"><span>Sort by</span>
-              <select id="sortFilter"><option value="featured">Featured</option><option value="newest">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
-            </label>
-          </div>
+          <div class="results-bar"><span id="resultsCount" aria-live="polite">Showing shoes</span><button type="button" class="filter-open" id="mobileFilterOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"></path></svg> Filters</button><label class="sort-select" for="sortFilter"><span>Sort by</span><select id="sortFilter"><option value="featured">Featured</option><option value="newest">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
           <p class="catalog-notice" id="catalogNotice" role="status" hidden></p>
           <div class="product-grid" id="productGrid"></div>
-          <div class="empty-state" id="emptyState" hidden>
-            <div class="empty-mark">K.</div><h3>No pairs found</h3><p>Try changing your search or clearing a filter.</p>
-            <button class="button button-blue" id="emptyClear" type="button">Clear filters</button>
-          </div>
+          <div class="empty-state" id="emptyState" hidden><div class="empty-mark">K.</div><h3>No pairs found</h3><p>Try changing your search or clearing a filter.</p><button class="button button-blue" id="emptyClear" type="button">Clear filters</button></div>
         </div>
+      </div>
+      <details class="size-guide-inline" id="sizeGuide"><summary><span><b>Need help with sizing?</b><small>Open our EU / UK shoe size guide</small></span><span aria-hidden="true">＋</span></summary><div class="size-guide-content"><p>Measure from heel to longest toe. If you’re between sizes, go one size up.</p><div class="size-table-wrap"><table class="size-table"><thead><tr><th>EU</th><th>UK</th><th>Foot length</th></tr></thead><tbody><tr><td>38</td><td>5</td><td>24 cm</td></tr><tr><td>39</td><td>6</td><td>24.7 cm</td></tr><tr><td>40</td><td>6.5</td><td>25.4 cm</td></tr><tr><td>41</td><td>7</td><td>26 cm</td></tr><tr><td>42</td><td>8</td><td>26.7 cm</td></tr><tr><td>43</td><td>9</td><td>27.4 cm</td></tr><tr><td>44</td><td>9.5</td><td>28 cm</td></tr><tr><td>45</td><td>10</td><td>28.7 cm</td></tr></tbody></table><p class="table-note">Sizes are approximate. Check each product for available sizes.</p></div></div></details>
+    </section>
+
+    <section class="cart-section section-pad" id="cartDrawer" aria-label="Shopping cart">
+      <div class="section-heading"><div><p class="eyebrow">Your selection</p><h2>Shopping <em>cart.</em> <span class="cart-section-count" id="drawerCount">(0)</span></h2></div><button class="button button-outline cart-close-button" id="closeCart" type="button">Continue shopping</button></div>
+      <div class="cart-empty" id="cartEmpty"><div class="empty-mark">K.</div><h3>Your cart is waiting for a pair.</h3><p>Choose a shoe, colour and size from the collection.</p><a class="button button-blue" href="#shop">Explore shoes</a></div>
+      <div class="cart-section-content"><div class="cart-items" id="cartItems"></div>
+        <aside class="drawer-footer" id="drawerFooter">
+          <button type="button" class="clear-cart" id="clearCart">Clear cart</button>
+          <div class="cart-cost-row"><span>Subtotal</span><strong id="cartSubtotal">KSh 0</strong></div>
+          <label class="cart-delivery-choice" for="cartCounty">Delivery county<select id="cartCounty"><option value="">Choose county</option></select></label>
+          <div class="cart-cost-row"><span>Delivery</span><strong id="cartDelivery">Choose county</strong></div>
+          <div class="cart-cost-row cart-grand-total"><span>Total</span><strong id="cartTotal">KSh 0</strong></div>
+          <button type="button" class="button button-blue cart-checkout" id="openCheckout">Continue to order form <span aria-hidden="true">↗</span></button>
+        </aside>
       </div>
     </section>
 
-    <section class="size-guide-section" id="sizeGuide">
-      <div class="size-guide-copy"><p class="eyebrow">The right fit, every time</p><h2>Not sure about<br>your <em>size?</em></h2><p>Measure your foot from heel to longest toe, then match it to our guide. If you’re between sizes, go one size up.</p></div>
-      <div class="size-table-wrap">
-        <table class="size-table">
-          <thead><tr><th>EU</th><th>UK</th><th>Foot length</th></tr></thead>
-          <tbody><tr><td>38</td><td>5</td><td>24 cm</td></tr><tr><td>39</td><td>6</td><td>24.7 cm</td></tr><tr><td>40</td><td>6.5</td><td>25.4 cm</td></tr><tr><td>41</td><td>7</td><td>26 cm</td></tr><tr><td>42</td><td>8</td><td>26.7 cm</td></tr><tr><td>43</td><td>9</td><td>27.4 cm</td></tr><tr><td>44</td><td>9.5</td><td>28 cm</td></tr><tr><td>45</td><td>10</td><td>28.7 cm</td></tr></tbody>
-        </table>
-        <p class="table-note">Sizes are approximate. Check each product for available sizes.</p>
-      </div>
+    <section class="checkout-section section-pad" id="checkoutSection" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Delivery details</p><h2>Place your <em>order.</em></h2></div><button class="button button-outline" id="closeCheckout" type="button">Back to cart</button></div>
+      <form id="checkoutForm">
+        <div class="checkout-layout">
+          <div class="checkout-fields">
+            <label for="checkoutName">Full name<input id="checkoutName" name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required></label>
+            <label for="checkoutPhone">Phone number<input id="checkoutPhone" name="phone" type="tel" inputmode="tel" minlength="9" maxlength="18" autocomplete="tel" placeholder="0142914469" required></label>
+            <label for="checkoutCounty">County<select id="checkoutCounty" name="county" required><option value="">Loading counties…</option></select></label>
+            <label for="checkoutAddress">Delivery address<textarea id="checkoutAddress" name="address" minlength="5" maxlength="400" autocomplete="street-address" required></textarea></label>
+            <label for="checkoutNotes">Order notes <span>(optional)</span><textarea id="checkoutNotes" name="notes" maxlength="1000"></textarea></label>
+          </div>
+          <aside class="checkout-summary" aria-label="Order summary"><h3>Your order</h3><div id="checkoutItems"></div><div class="checkout-totals"><div><span>Subtotal</span><strong id="checkoutSubtotal">KSh 0</strong></div><div><span>Delivery</span><strong id="checkoutDelivery">Choose county</strong></div><div class="checkout-total"><span>Total</span><strong id="checkoutTotal">KSh 0</strong></div></div><button class="button button-blue checkout-submit" id="placeOrderButton" type="submit">Place order &amp; open WhatsApp</button><p class="checkout-security">Your order is saved securely by Supabase before WhatsApp opens.</p></aside>
+        </div>
+      </form>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="section-heading"><div><p class="eyebrow">A little about us</p><h2>Made for the way<br>you <em>move.</em></h2></div><p class="section-intro">KICKVERSE brings together shoes for everyday plans, special moments and everything in between.</p></div>
+      <div class="about-highlights"><article><b>01</b><h3>Styles for every day</h3><p>Explore sneakers and more from the current collection.</p></article><article><b>02</b><h3>Find your fit</h3><p>Choose your exact size and colour from available stock.</p></article><article><b>03</b><h3>Kenya-wide delivery</h3><p>See your county's delivery fee before placing an order.</p></article></div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="contact-copy"><p class="eyebrow">We're here to help</p><h2>Let’s find your<br><em>next pair.</em></h2><p>Ask us about a product, sizing, delivery or an existing order.</p><div class="contact-actions"><a class="button button-blue" data-whatsapp-link href="https://wa.me/254142914469">Chat on WhatsApp</a><a class="button button-outline" data-call-link href="tel:0142914469">Call the shop</a></div></div>
+      <div class="contact-details"><div><span>Location</span><strong>Online shop · Delivery across Kenya</strong></div><div><span>Shop hours · EAT</span><strong id="contactHours">9am–9pm</strong></div><div><span>Phone / WhatsApp</span><strong><a data-contact-phone href="tel:0142914469">0142914469</a></strong></div><div><span>Order updates</span><strong>Contact us on WhatsApp with your order number.</strong></div></div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-main">
-      <div class="footer-brand"><a class="brand brand-light" href="#">KICK<span>VERSE</span><i>.</i></a><p>Find your next pair.<br>Make your own moves.</p></div>
-      <div class="footer-links"><h3>Explore</h3><a href="#shop">Shop all shoes</a><a href="#shop" data-quick-filter="new">New arrivals</a><a href="#shop" data-quick-filter="sale">On sale</a></div>
-      <div class="footer-links"><h3>Need a hand?</h3><a href="#sizeGuide">Size guide</a><a href="#shop">Delivery across Kenya</a><span id="footerShopStatus">Shop hours: 9am–9pm EAT</span><a href="admin.html">Admin sign in</a></div>
+      <div class="footer-brand"><a class="brand brand-light" href="#">KICK<span>VERSE</span><i>.</i></a><p>Shoes for every move.<br>Find your next pair.</p></div>
+      <div class="footer-links"><h3>Quick links</h3><a href="#">Home</a><a href="#shop">Shop all shoes</a><a href="#categories">Categories</a><a href="#about">About Us</a></div>
+      <div class="footer-links"><h3>Contact</h3><span>Online shop · Delivery across Kenya</span><span id="footerShopStatus">Shop hours: 9am–9pm EAT</span><a data-contact-phone href="tel:0142914469">0142914469</a><a data-whatsapp-link href="https://wa.me/254142914469">Order on WhatsApp</a><a href="admin.html">Admin sign in</a></div>
       <div class="footer-news"><p class="eyebrow">Good things, occasionally</p><h3>Stay in the loop.</h3><p>New drops, fresh fits and exclusive offers.</p><form id="newsletterForm"><label class="visually-hidden" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button type="submit" aria-label="Sign up">↗</button></form><p id="newsletterMessage" class="newsletter-message" aria-live="polite"></p></div>
     </div>
-    <div class="footer-bottom"><span>© <span id="currentYear"></span> KICKVERSE. All rights reserved.</span><span>Made for the way you move <b>♥</b></span><span class="footer-location">Nairobi, Kenya · EAT</span></div>
+    <div class="footer-bottom"><span>© <span id="currentYear"></span> KICKVERSE. All rights reserved.</span><span>Kenya · EAT</span></div>
   </footer>
 
   <div class="overlay" id="overlay" hidden></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
-    <div class="drawer-header"><div><p class="eyebrow">Your selection</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="closeCart" type="button" aria-label="Close bag">×</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-empty" id="cartEmpty"><div class="empty-mark">K.</div><h3>Your bag is taking a breather.</h3><p>Find a pair that feels like you.</p><button class="button button-blue" id="continueShopping" type="button">Keep shopping</button></div>
-    <div class="drawer-footer" id="drawerFooter">
-      <button type="button" class="clear-cart" id="clearCart">Clear bag</button>
-      <div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">KSh 0</strong></div>
-      <p>Delivery is calculated at checkout.</p>
-      <button type="button" class="button button-blue" id="openCheckout">Proceed to checkout</button>
-    </div>
-  </aside>
-
-  <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
-    <button class="close-button dialog-close" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
-    <form id="checkoutForm">
-      <div class="checkout-heading"><p class="eyebrow">Secure checkout</p><h2 id="checkoutTitle">Where should<br>we send <em>your pair?</em></h2></div>
-      <div class="checkout-layout">
-        <div class="checkout-fields">
-          <label for="checkoutName">Full name<input id="checkoutName" name="name" type="text" minlength="2" maxlength="120" autocomplete="name" required></label>
-          <label for="checkoutPhone">Phone number<input id="checkoutPhone" name="phone" type="tel" inputmode="tel" minlength="9" maxlength="18" autocomplete="tel" placeholder="2547XXXXXXXX" required></label>
-          <label for="checkoutCounty">County<select id="checkoutCounty" name="county" required><option value="">Loading counties…</option></select></label>
-          <label for="checkoutAddress">Delivery address<textarea id="checkoutAddress" name="address" minlength="5" maxlength="400" autocomplete="street-address" required></textarea></label>
-          <label for="checkoutNotes">Order notes <span>(optional)</span><textarea id="checkoutNotes" name="notes" maxlength="1000"></textarea></label>
-        </div>
-        <aside class="checkout-summary" aria-label="Order summary">
-          <h3>Your order</h3>
-          <div id="checkoutItems"></div>
-          <div class="checkout-totals"><div><span>Subtotal</span><strong id="checkoutSubtotal">KSh 0</strong></div><div><span>Delivery</span><strong id="checkoutDelivery">Choose county</strong></div><div class="checkout-total"><span>Total</span><strong id="checkoutTotal">KSh 0</strong></div></div>
-          <button class="button button-blue checkout-submit" id="placeOrderButton" type="submit">Place order &amp; open WhatsApp</button>
-          <p class="checkout-security">Your order is saved securely by Supabase before WhatsApp opens.</p>
-        </aside>
-      </div>
-    </form>
-  </dialog>
-
   <dialog class="product-dialog" id="productDialog" aria-labelledby="dialogProductName">
     <button class="close-button dialog-close" id="closeProductDialog" type="button" aria-label="Close product details">×</button>
     <div id="productDetail"></div>
