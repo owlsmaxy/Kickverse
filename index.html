@@ -4,27 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030712">
-  <meta name="description" content="Shop your next pair at KICKVERSE. Shoes and sneakers with delivery across Kenya.">
-  <title>KICKVERSE — Step Up Your Style</title>
+  <meta name="description" content="Discover quality sneakers from popular global brands at KICKVERSE. Find your next pair and order across Kenya.">
+  <title>KICKVERSE — Step Into Your Next Icon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Manrope:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Delivery across Kenya.</span>
+      <span class="topbar-actions">
+        <a data-whatsapp-link href="https://wa.me/254142914469">Order on WhatsApp</a>
+        <i aria-hidden="true"></i>
+        <a data-track-order-link href="https://wa.me/254142914469">Track Your Order</a>
+      </span>
+    </div>
+  </div>
   <div class="announcement" id="deliveryNotice">
     <span class="delivery-notice-copy">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V4h7l11 11-7 7L3 11Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></svg>
-      Delivery across Kenya · county fees shown at checkout
+      Choose your county to see its delivery fee before placing an order.
     </span>
     <button class="notice-close" id="dismissDeliveryNotice" type="button" aria-label="Dismiss delivery notice">×</button>
   </div>
 
   <header class="site-header">
-    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+    <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
     </button>
     <a class="brand-lockup" href="#" aria-label="KICKVERSE home">
@@ -44,6 +54,7 @@
       <a href="#brands" data-show-all-brands><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Brands</a>
       <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"></path><circle cx="9.5" cy="7" r="3.5"></circle><path d="M17 11a3.5 3.5 0 0 0 0-7m4 16v-1.5a4 4 0 0 0-3-3.9"></path></svg>About</a>
       <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>Contact</a>
+      <a href="#cartDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>Cart</a>
     </nav>
     <label class="search-box header-search" for="searchInput">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
@@ -67,12 +78,13 @@
   <main>
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="hero-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 5 13h5l-.8 9L19 10h-5l-.8-8Z"></path></svg> Step Up Your Style</p>
-        <h1 id="heroTitle"><span>KickVerse</span><em>Sneakers</em></h1>
-        <p class="hero-description">Premium sneakers. Unbeatable style.<br>Shop the best brands, all in one place.</p>
+        <div class="hero-hours"><span class="status-dot" id="shopStatusDot" aria-hidden="true"></span><span id="shopStatus" role="status">Shop hours loading…</span></div>
+        <p class="hero-badge"><span aria-hidden="true"></span> The KICKVERSE edit</p>
+        <h1 id="heroTitle"><span>STEP INTO</span><span>YOUR NEXT</span><em>ICON.</em></h1>
+        <p class="hero-description">Discover quality sneakers from popular global brands, selected for everyday comfort and standout style.</p>
         <div class="hero-actions">
-          <a class="button button-blue" href="#shop">Shop Now <span aria-hidden="true">→</span></a>
-          <a class="button button-outline" href="#brands" data-show-all-brands><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Browse Brands</a>
+          <a class="button button-blue" href="#shop">SHOP COLLECTION <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#brands" data-show-all-brands>EXPLORE BRANDS</a>
         </div>
         <div class="hero-benefits">
           <div class="hero-benefit">
@@ -91,30 +103,12 @@
           </div>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Featured KICKVERSE sneaker">
-        <div class="hero-smoke" aria-hidden="true"></div>
-        <span class="hero-outline" aria-hidden="true">KICKVERSE</span>
-        <div class="hero-platform" aria-hidden="true"></div>
+      <div class="hero-visual">
         <div class="hero-image-wrap">
-          <svg class="hero-shoe-placeholder" id="heroShoePlaceholder" viewBox="0 0 760 440" aria-hidden="true">
-            <defs>
-              <linearGradient id="placeholder-upper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8fbff"></stop><stop offset=".45" stop-color="#197cff"></stop><stop offset="1" stop-color="#07142a"></stop></linearGradient>
-              <linearGradient id="placeholder-sole" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#8ebfff"></stop></linearGradient>
-            </defs>
-            <path d="M151 258 238 223l73-137 91 29 32 91 119 27 73-43 50 24 30 68 61 24c26 10 37 26 35 48H119c-39 0-50-31-26-57l58-39Z" fill="url(#placeholder-upper)" stroke="#d7eaff" stroke-width="9" stroke-linejoin="round"></path>
-            <path d="m228 225 48 10 61-103m-85 112 72 8 54-91m-94 99 84 7 44-81m-30-93 53 24 31 72m-15 80 37-54 76 18 61 39" fill="none" stroke="#07111f" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="m260 237 88-5m-103 29 91-5m-104 29 92-4" stroke="#fff" stroke-width="8" stroke-linecap="round"></path>
-            <path d="M99 315c105 22 367 34 651 6 31-3 53 6 67 22l14 20c-250 46-534 52-704 18-51-10-69-37-28-66Z" fill="url(#placeholder-sole)" stroke="#e9f4ff" stroke-width="8"></path>
-            <path d="M105 354c198 34 479 31 713-2" fill="none" stroke="#0a7cff" stroke-width="12"></path>
-          </svg>
-          <img id="heroProductImage" src="images/hero-shoe.png" alt="Featured KICKVERSE sneaker" fetchpriority="high" hidden>
+          <img id="heroProductImage" src="images/kickverse-hero.jpg" alt="Black and off-white high-top sneakers photographed on a dark running surface" width="1400" height="934" fetchpriority="high" loading="eager" decoding="async">
         </div>
-        <span class="hero-script" aria-hidden="true">Dream It.<br>Wear It.</span>
-        <span id="heroProductCaption" class="visually-hidden">Featured KICKVERSE sneaker</span>
-        <span id="heroSlideCount" class="visually-hidden" aria-live="polite">01 / 01</span>
+        <div class="hero-image-caption" aria-hidden="true"><span>CURATED FOR EVERY STEP</span><span>GLOBAL SNEAKER BRANDS</span></div>
       </div>
-      <button id="heroPrev" class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous featured shoe">‹</button>
-      <button id="heroNext" class="hero-arrow hero-arrow-next" type="button" aria-label="Next featured shoe">›</button>
     </section>
 
     <section class="brands-section section-pad" id="brands" aria-labelledby="brandsTitle">
@@ -172,6 +166,7 @@
         <button class="text-button" id="clearFilters" type="button">Clear filters <span aria-hidden="true">↗</span></button>
       </div>
       <label class="shop-search" for="shopSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="shopSearchInput" type="search" placeholder="Search by shoe or brand..." autocomplete="off"></label>
+      <div class="category-filter-pills" id="categoryFilterPills" role="group" aria-label="Filter by shoe category"></div>
       <div class="collection-tabs" role="group" aria-label="Quick product collections">
         <button class="collection-tab is-active" data-quick-filter="all" type="button">All shoes</button>
         <button class="collection-tab" data-quick-filter="new" type="button">New arrivals <span>NEW</span></button>
