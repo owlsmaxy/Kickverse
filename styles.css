@@ -3243,6 +3243,7 @@ body:not(.admin-body) .size-guide-content td { border-color: #e4dfda; color: #30
     background: #fff;
   }
 
+  body:not(.admin-body) .brand-lockup { justify-self: start; }
   body:not(.admin-body) .brand-lockup .kickverse-mark { width: 46px; height: 33px; }
   body:not(.admin-body) .main-nav,
   body:not(.admin-body) .main-nav.is-open { box-shadow: 0 12px 24px rgba(30,22,17,.12); }
