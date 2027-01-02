@@ -404,11 +404,9 @@ function closeCheckout() {
 }
 
 function renderCatalogHighlights() {
-  const featured = products.slice(0, 6);
   const categoriesContainer = document.querySelector("#categoryCards");
   const categoryFilters = document.querySelector("#categoryFilterPills");
   const navCategories = document.querySelector("#navCategoryLinks");
-  const featuredTrack = document.querySelector("#featuredTrack");
   const categoryNames = [...new Set(products.map(product => product.category))].sort();
   const discounts = products.filter(product => product.discountPrice && product.discountPrice < product.price);
   renderBrandCards();
@@ -440,19 +438,6 @@ function renderCatalogHighlights() {
       `<button class="filter-pill" type="button" data-category-filter="${escapeHtml(category)}" aria-pressed="false">${escapeHtml(category)}</button>`
     )
   ].join("");
-
-  if (featured.length) {
-    featuredTrack.innerHTML = featured.map(product => `
-      <button class="featured-item" type="button" data-product="${escapeHtml(product.id)}">
-        <img src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="" loading="lazy">
-        <span class="featured-item-info"><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.brand)}</small></span>
-        <span class="featured-item-price">${formatPrice(productPrice(product))}</span>
-      </button>
-    `).join("");
-    featuredTrack.querySelectorAll("img").forEach(setImageFallback);
-  } else {
-    featuredTrack.innerHTML = '<p class="catalog-loading">Explore the shop to see available shoes.</p>';
-  }
 
   const offerProduct = discounts[0];
   if (offerProduct) {
@@ -900,10 +885,6 @@ async function init() {
   });
   document.querySelector("#dismissDeliveryNotice").addEventListener("click", () => {
     document.querySelector("#deliveryNotice").hidden = true;
-  });
-  document.querySelector("#featuredTrack").addEventListener("click", event => {
-    const productButton = event.target.closest("[data-product]");
-    if (productButton) openProduct(productButton.dataset.product);
   });
   document.querySelector("#categoryCards").addEventListener("click", event => {
     const categoryCard = event.target.closest("[data-category-choice]");

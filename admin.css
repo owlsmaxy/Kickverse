@@ -221,3 +221,232 @@
   .meta-columns { grid-template-columns: 1fr; }
   .dialog-actions .button { min-height: 41px; padding: 0 13px; }
 }
+
+.admin-body { background: #f7f5f2; color: #171513; }
+.admin-topbar { border-bottom: 1px solid #e4dfda; background: #fff; color: #171513; }
+.admin-topbar .brand { color: #171513; }
+.admin-topbar .brand .kickverse-mark { width: 46px; height: 33px; }
+.admin-topbar-label { border-color: #e4dfda; color: #716b66; }
+.admin-account { color: #514b46; }
+.admin-logout { border-color: #d9d3cd; color: #302c29; }
+.admin-logout:hover { border-color: #ef4322; color: #d93819; }
+.admin-main,
+.admin-dashboard,
+.admin-content { background: #f7f5f2; color: #171513; }
+.admin-login-card,
+.admin-table-card,
+.settings-card,
+.admin-dialog { border-color: #e4dfda; background: #fff; color: #171513; }
+.admin-login-card { box-shadow: 0 12px 40px rgba(35,25,18,.07); }
+.admin-login-card h1,
+.admin-page-heading h1,
+.admin-page-heading h2,
+.settings-card-heading h2,
+.dialog-heading h2,
+.table-caption strong { color: #171513; }
+.admin-login-card h1 em,
+.admin-page-heading h1 em { color: #df3b1b; }
+.admin-login-copy,
+.admin-page-heading p:not(.eyebrow),
+.table-caption span,
+.orders-note,
+.import-help { color: #716b66; }
+.admin-login-card form > label,
+.settings-form > label,
+.product-form-grid > label,
+.csv-file-label,
+.variant-row label,
+.filter-label { color: #403b37; }
+.admin-sidebar { border-color: #e4dfda; background: #fff; }
+.sidebar-eyebrow { color: #716b66; }
+.admin-nav-button { color: #514b46; }
+.admin-nav-button span { color: #8a837d; }
+.admin-nav-button:hover,
+.admin-nav-button.is-active { background: #fff1ec; color: #c5371b; }
+.admin-search { border-color: #d9d3cd; background: #fff; color: #716b66; }
+.admin-search input { background: transparent; color: #171513; }
+.admin-table th,
+.csv-preview th { background: #f7f5f2; color: #716b66; }
+.admin-table td,
+.csv-preview td { border-color: #eee9e4; color: #403b37; }
+.table-caption,
+.csv-preview-summary,
+.csv-preview th,
+.csv-preview td { border-color: #e4dfda; }
+.admin-product-cell strong,
+.admin-price,
+.order-reference,
+.order-customer strong,
+.order-total { color: #171513; }
+.admin-product-cell small,
+.admin-price del,
+.order-date,
+.order-customer span,
+.order-customer small,
+.order-total small { color: #716b66; }
+.admin-product-cell img,
+.admin-no-image,
+.photo-preview { background: #f2efeb; }
+.admin-no-image { color: #df3b1b; }
+.settings-icon { color: #df3b1b; }
+.editor-section,
+.dialog-actions,
+.csv-preview { border-color: #e4dfda; }
+.admin-close { background: #f1eeeb; color: #302c29; }
+.photo-preview { border-color: #e4dfda; }
+.import-help a { color: #c5371b; }
+.back-to-shop { color: #716b66; }
+.back-to-shop:hover { color: #c5371b; }
+.admin-toast { background: #fff; color: #171513; box-shadow: 0 8px 28px rgba(35,25,18,.14); }
+.admin-toast.is-error { background: #fff0ed; color: #8f2828; }
+
+.admin-body input:not([type="checkbox"]),
+.admin-body select,
+.admin-body textarea {
+  border-color: #d9d3cd !important;
+  background-color: #fff !important;
+  color: #171513 !important;
+  color-scheme: light !important;
+}
+
+.admin-body input::placeholder,
+.admin-body textarea::placeholder { color: #8a837d; }
+.admin-body input:focus,
+.admin-body select:focus,
+.admin-body textarea:focus { border-color: #ef4322 !important; box-shadow: 0 0 0 3px rgba(239,67,34,.13) !important; }
+.admin-body .admin-search input { border: 0 !important; background: transparent !important; }
+.admin-body .button-soft,
+.admin-body .row-action,
+.admin-body .county-save,
+.admin-body .variant-remove,
+.admin-body .meta-row button {
+  border-color: #d9d3cd;
+  background: #fff;
+  color: #302c29;
+}
+
+.admin-body .button-soft:hover:not(:disabled),
+.admin-body .row-action:hover,
+.admin-body .county-save:hover,
+.admin-body .meta-row button:hover { border-color: #ef4322; color: #c5371b; }
+.admin-body .county-table input[type="checkbox"],
+.admin-body .check-field input,
+.admin-body .meta-active input { accent-color: #ef4322; }
+
+@media (max-width: 700px) {
+  .admin-topbar .brand .kickverse-mark { width: 46px; height: 33px; }
+}
+
+body.admin-body {
+  --ink: #171513;
+  --muted: #716b66;
+  --line: #e4dfda;
+  --soft: #f7f5f2;
+  --white: #fff;
+  background: #f7f5f2;
+  color: #171513;
+}
+
+body.admin-body .admin-topbar,
+body.admin-body .admin-sidebar { border-color: #e4dfda; background: #fff; color: #171513; }
+body.admin-body .admin-topbar .brand { color: #171513; }
+body.admin-body .admin-topbar-label { border-color: #e4dfda; color: #716b66; }
+body.admin-body .admin-account { color: #514b46; }
+body.admin-body .admin-logout { border-color: #d9d3cd; color: #302c29; }
+body.admin-body .admin-main,
+body.admin-body .admin-dashboard,
+body.admin-body .admin-content { background: #f7f5f2; color: #171513; }
+body.admin-body .admin-login-card,
+body.admin-body .admin-table-card,
+body.admin-body .settings-card,
+body.admin-body .admin-dialog { border-color: #e4dfda; background: #fff; color: #171513; }
+body.admin-body .admin-login-card { box-shadow: 0 12px 40px rgba(35,25,18,.07); }
+body.admin-body .admin-login-card h1,
+body.admin-body .admin-page-heading h1,
+body.admin-body .admin-page-heading h2,
+body.admin-body .settings-card-heading h2,
+body.admin-body .dialog-heading h2,
+body.admin-body .table-caption strong,
+body.admin-body .admin-product-cell strong,
+body.admin-body .admin-price,
+body.admin-body .order-reference,
+body.admin-body .order-customer strong,
+body.admin-body .order-total { color: #171513; }
+body.admin-body .admin-login-card h1 em,
+body.admin-body .admin-page-heading h1 em,
+body.admin-body .settings-icon { color: #df3b1b; }
+body.admin-body .admin-login-copy,
+body.admin-body .admin-page-heading p:not(.eyebrow),
+body.admin-body .table-caption span,
+body.admin-body .orders-note,
+body.admin-body .import-help,
+body.admin-body .admin-product-cell small,
+body.admin-body .admin-price del,
+body.admin-body .order-date,
+body.admin-body .order-customer span,
+body.admin-body .order-customer small,
+body.admin-body .order-total small { color: #716b66; }
+body.admin-body .admin-login-card form > label,
+body.admin-body .settings-form > label,
+body.admin-body .product-form-grid > label,
+body.admin-body .csv-file-label,
+body.admin-body .variant-row label,
+body.admin-body .filter-label { color: #403b37; }
+body.admin-body .sidebar-eyebrow,
+body.admin-body .admin-nav-button span { color: #8a837d; }
+body.admin-body .admin-nav-button { color: #514b46; }
+body.admin-body .admin-nav-button:hover,
+body.admin-body .admin-nav-button.is-active { background: #fff1ec; color: #c5371b; }
+body.admin-body .admin-table th,
+body.admin-body .csv-preview th { background: #f7f5f2; color: #716b66; }
+body.admin-body .admin-table td,
+body.admin-body .csv-preview td { border-color: #eee9e4; color: #403b37; }
+body.admin-body .table-caption,
+body.admin-body .csv-preview-summary,
+body.admin-body .csv-preview th,
+body.admin-body .csv-preview td,
+body.admin-body .editor-section,
+body.admin-body .dialog-actions,
+body.admin-body .csv-preview { border-color: #e4dfda; }
+body.admin-body .admin-product-cell img,
+body.admin-body .admin-no-image,
+body.admin-body .photo-preview { background: #f2efeb; }
+body.admin-body .admin-no-image { color: #df3b1b; }
+body.admin-body .admin-close { background: #f1eeeb; color: #302c29; }
+body.admin-body .import-help a,
+body.admin-body .back-to-shop:hover { color: #c5371b; }
+body.admin-body .back-to-shop { color: #716b66; }
+body.admin-body .admin-toast { background: #fff; color: #171513; box-shadow: 0 8px 28px rgba(35,25,18,.14); }
+body.admin-body .admin-toast.is-error { background: #fff0ed; color: #8f2828; }
+body.admin-body input:not([type="checkbox"]),
+body.admin-body select,
+body.admin-body textarea {
+  border-color: #d9d3cd !important;
+  background-color: #fff !important;
+  color: #171513 !important;
+  color-scheme: light !important;
+}
+body.admin-body input::placeholder,
+body.admin-body textarea::placeholder { color: #8a837d; }
+body.admin-body input:focus,
+body.admin-body select:focus,
+body.admin-body textarea:focus { border-color: #ef4322 !important; box-shadow: 0 0 0 3px rgba(239,67,34,.13) !important; }
+body.admin-body .admin-search { border-color: #d9d3cd; background: #fff; color: #716b66; }
+body.admin-body .admin-search input { border: 0 !important; background: transparent !important; }
+body.admin-body .button-soft,
+body.admin-body .row-action,
+body.admin-body .county-save,
+body.admin-body .variant-remove,
+body.admin-body .meta-row button { border-color: #d9d3cd; background: #fff; color: #302c29; }
+body.admin-body .button-soft:hover:not(:disabled),
+body.admin-body .row-action:hover,
+body.admin-body .county-save:hover,
+body.admin-body .meta-row button:hover { border-color: #ef4322; color: #c5371b; }
+body.admin-body .admin-logout:hover { border-color: #ef4322; color: #c5371b; }
+body.admin-body .county-table input[type="checkbox"],
+body.admin-body .check-field input,
+body.admin-body .meta-active input { accent-color: #ef4322; }
+
+@media (max-width: 700px) {
+  body.admin-body .admin-sidebar { border-bottom-color: #e4dfda; }
+}
