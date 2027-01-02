@@ -5,99 +5,64 @@ const demoProducts = [
     id: "air-motion-01", name: "Air Motion 01", brand: "Nike", category: "Sneakers", gender: "men",
     price: 14500, discountPrice: 11900, isNew: true,
     description: "A familiar favorite with a fresh feel. Lightweight cushioning and a clean, versatile shape make this pair ready for everyday wear.",
-    photos: [
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75&sat=-35",
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75&hue=40"
-    ],
+    photos: ["https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82"],
+    colorways: [{ color: "Red", imageUrl: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82", sortOrder: 0 }],
     variants: [{ size: 40, color: "Red", stock: 2 }, { size: 41, color: "Red", stock: 4 }, { size: 42, color: "Red", stock: 3 }, { size: 43, color: "Red", stock: 0 }, { size: 42, color: "Black", stock: 3 }]
   },
   {
     id: "court-low-classic", name: "Court Low Classic", brand: "Adidas", category: "Sneakers", gender: "unisex",
     price: 12800, discountPrice: null, isNew: true,
     description: "Clean court lines, soft padding and a timeless low-profile silhouette. An easy everyday staple, wherever your day takes you.",
-    photos: [
-      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75&sat=-25",
-      "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75&hue=30"
-    ],
+    photos: ["https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 38, color: "White", stock: 2 }, { size: 39, color: "White", stock: 3 }, { size: 40, color: "White", stock: 4 }, { size: 41, color: "White", stock: 2 }, { size: 42, color: "White", stock: 2 }]
   },
   {
     id: "cloud-runner", name: "Cloud Runner", brand: "New Balance", category: "Sports shoes", gender: "women",
     price: 16900, discountPrice: 14900, isNew: false,
     description: "Responsive cushioning meets a breathable upper for smooth miles and all-day comfort. Built for the run, styled for the rest of the day.",
-    photos: [
-      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=75&sat=-25",
-      "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=75&hue=30"
-    ],
+    photos: ["https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 37, color: "Grey", stock: 2 }, { size: 38, color: "Grey", stock: 3 }, { size: 39, color: "Grey", stock: 2 }, { size: 40, color: "Grey", stock: 0 }, { size: 38, color: "Blue", stock: 2 }]
   },
   {
     id: "heritage-high", name: "Heritage High", brand: "Converse", category: "Sneakers", gender: "unisex",
     price: 11200, discountPrice: null, isNew: false,
     description: "A high-top icon with durable canvas, a cushioned footbed and unmistakable throwback energy. Wear it your way, season after season.",
-    photos: [
-      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=75&sat=-30",
-      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=75&hue=25"
-    ],
+    photos: ["https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 39, color: "Black", stock: 4 }, { size: 40, color: "Black", stock: 2 }, { size: 41, color: "Black", stock: 1 }, { size: 42, color: "Black", stock: 3 }]
   },
   {
     id: "city-leather", name: "City Leather Lace-Up", brand: "KICKVERSE", category: "Official shoes", gender: "men",
     price: 15600, discountPrice: null, isNew: true,
     description: "A refined lace-up with a smooth finish and a comfortable, supportive sole. Smart enough for the office, relaxed enough for after hours.",
-    photos: [
-      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=75&sat=-25",
-      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=75&hue=20"
-    ],
+    photos: ["https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 40, color: "Brown", stock: 2 }, { size: 41, color: "Brown", stock: 4 }, { size: 42, color: "Brown", stock: 3 }, { size: 43, color: "Brown", stock: 1 }]
   },
   {
     id: "trail-ground", name: "Trail Ground Boot", brand: "Timberland", category: "Boots", gender: "men",
     price: 22400, discountPrice: 19900, isNew: false,
     description: "A rugged everyday boot with a sturdy tread, padded collar and a dependable feel. Made for city streets and weekend escapes alike.",
-    photos: [
-      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=700&q=75&sat=-25",
-      "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=700&q=75&hue=20"
-    ],
+    photos: ["https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 40, color: "Wheat", stock: 2 }, { size: 41, color: "Wheat", stock: 1 }, { size: 42, color: "Wheat", stock: 3 }, { size: 43, color: "Wheat", stock: 2 }]
   },
   {
     id: "everyday-slide", name: "Everyday Slide", brand: "Puma", category: "Sandals", gender: "women",
     price: 6800, discountPrice: 5400, isNew: false,
     description: "Easy on, easy out. A cushioned footbed and supportive strap make this slide your go-to for slow mornings and sunny afternoons.",
-    photos: [
-      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=75&sat=-30",
-      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=75&hue=25"
-    ],
+    photos: ["https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 36, color: "Black", stock: 3 }, { size: 37, color: "Black", stock: 5 }, { size: 38, color: "Black", stock: 4 }, { size: 39, color: "Black", stock: 2 }]
   },
   {
     id: "studio-heel", name: "Studio Block Heel", brand: "KICKVERSE", category: "Heels", gender: "women",
     price: 9800, discountPrice: null, isNew: true,
     description: "A modern block heel with a softly cushioned insole and a secure fit. A little lift, a lot of confidence.",
-    photos: [
-      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=75&sat=-25",
-      "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=75&hue=25"
-    ],
+    photos: ["https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 36, color: "Nude", stock: 2 }, { size: 37, color: "Nude", stock: 3 }, { size: 38, color: "Nude", stock: 2 }, { size: 39, color: "Nude", stock: 1 }]
   },
   {
     id: "junior-sprint", name: "Junior Sprint", brand: "Nike", category: "Sports shoes", gender: "kids",
     price: 8500, discountPrice: 7200, isNew: true,
     description: "Light, comfortable and ready for the playground. A flexible sole and easy on-and-off fit keep little feet moving.",
-    photos: [
-      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=82",
-      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=75&sat=-25",
-      "https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=75&hue=25"
-    ],
+    photos: ["https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=82"],
     variants: [{ size: 30, color: "Blue", stock: 3 }, { size: 31, color: "Blue", stock: 2 }, { size: 32, color: "Blue", stock: 3 }, { size: 33, color: "Blue", stock: 1 }]
   }
 ];
@@ -129,6 +94,9 @@ let wishlist = storage.read("kickverse-wishlist", []);
 let activeCollection = "all";
 let selectedProductId = null;
 let selectedVariant = null;
+let selectedColorways = [];
+let selectedColorwayIndex = 0;
+let viewerDrag = null;
 let toastTimeout;
 let checkoutZones = [];
 let checkoutWhatsApp = "254142914469";
@@ -203,6 +171,35 @@ function safeImageUrl(value) {
   }
 }
 
+function getProductColorways(product) {
+  const colors = [...new Map((product.variants || []).map(variant => [
+    variant.color.toLowerCase(),
+    variant.color
+  ])).values()];
+  const storedColorways = product.colorways || [];
+  return colors.map((color, index) => {
+    const saved = storedColorways.find(colorway => colorway.color.toLowerCase() === color.toLowerCase());
+    const imageUrl = saved?.imageUrl || (colors.length === 1 ? product.photos?.[0] : null) || null;
+    return {
+      id: saved?.id || null,
+      color,
+      imageUrl,
+      sortOrder: saved?.sortOrder ?? index
+    };
+  }).sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+function getProductImage(product, color) {
+  if (color) {
+    return getProductColorways(product).find(colorway =>
+      colorway.color.toLowerCase() === color.toLowerCase()
+    )?.imageUrl || null;
+  }
+  return getProductColorways(product).find(colorway => colorway.imageUrl)?.imageUrl
+    || product.photos?.[0]
+    || null;
+}
+
 function showCatalogNotice(message, type) {
   elements.catalogNotice.hidden = false;
   elements.catalogNotice.textContent = message;
@@ -235,7 +232,7 @@ async function loadSupabaseProducts() {
   const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
   const { data, error } = await client
     .from("products")
-    .select("id,name,gender,price,discount_price,description,is_new,brand:brands(name),category:categories(name),photos:product_photos(image_url,sort_order),variants:product_variants(id,size,color,stock)")
+    .select("id,name,gender,price,discount_price,description,is_new,brand:brands(name),category:categories(name),photos:product_photos(image_url,sort_order),colorways:product_colorways(id,color,image_url,sort_order),variants:product_variants(id,size,color,stock)")
     .eq("is_active", true)
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
@@ -256,6 +253,15 @@ async function loadSupabaseProducts() {
       .slice()
       .sort((a, b) => a.sort_order - b.sort_order)
       .map(photo => photo.image_url),
+    colorways: (row.colorways || [])
+      .slice()
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map(colorway => ({
+        id: colorway.id,
+        color: colorway.color,
+        imageUrl: colorway.image_url,
+        sortOrder: colorway.sort_order
+      })),
     variants: (row.variants || []).map(variant => ({
       id: variant.id,
       size: Number(variant.size),
@@ -416,7 +422,7 @@ function renderCatalogHighlights() {
     const categoryProduct = products.find(product =>
       product.category === category && Array.isArray(product.photos) && product.photos[0]
     );
-    const categoryImage = categoryProduct ? safeImageUrl(categoryProduct.photos[0]) : "images/kickverse-hero.jpg";
+    const categoryImage = categoryProduct ? safeImageUrl(getProductImage(categoryProduct)) : "images/kickverse-hero.jpg";
     return `<button class="category-card" type="button" data-category-choice="${escapeHtml(category)}">
       <span class="category-icon" aria-hidden="true"><img src="${escapeHtml(categoryImage)}" alt="" loading="lazy" decoding="async"></span>
       <span><strong>${escapeHtml(category)}</strong><small>${count} ${count === 1 ? "style" : "styles"}</small></span>
@@ -444,7 +450,7 @@ function renderCatalogHighlights() {
     document.querySelector("#offerTitle").innerHTML = `Special offer on<br><em>${escapeHtml(offerProduct.name)}.</em>`;
     document.querySelector("#offerDescription").textContent = `${offerProduct.brand} · ${formatPrice(offerProduct.discountPrice)} (was ${formatPrice(offerProduct.price)}).`;
     document.querySelector("#offerProduct").innerHTML = `
-      <img src="${escapeHtml(safeImageUrl(offerProduct.photos[0]))}" alt="${escapeHtml(offerProduct.name)} by ${escapeHtml(offerProduct.brand)}" loading="lazy">
+      <img src="${escapeHtml(safeImageUrl(getProductImage(offerProduct)))}" alt="${escapeHtml(offerProduct.name)} by ${escapeHtml(offerProduct.brand)}" loading="lazy">
       <span class="offer-product-label">Offer · ${formatPrice(offerProduct.discountPrice)}</span>`;
     setImageFallback(document.querySelector("#offerProduct img"));
   } else {
@@ -493,7 +499,7 @@ function renderProductCard(product) {
   card.innerHTML = `
     <div class="product-image">
       <button class="product-photo" type="button" data-product="${escapeHtml(product.id)}" aria-label="View ${escapeHtml(product.name)}">
-        <img src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="${escapeHtml(product.name)} by ${escapeHtml(product.brand)}" loading="lazy">
+        <img src="${escapeHtml(safeImageUrl(getProductImage(product)))}" alt="${escapeHtml(product.name)} by ${escapeHtml(product.brand)}" loading="lazy">
       </button>
       ${product.isNew ? '<span class="product-badge">Just dropped</span>' : discounted ? '<span class="product-badge sale">On sale</span>' : ""}
       <button class="wish-button${saved ? " is-saved" : ""}" type="button" data-wishlist="${escapeHtml(product.id)}" aria-label="${saved ? "Remove from" : "Add to"} wishlist" aria-pressed="${saved}">
@@ -539,7 +545,11 @@ function renderProducts() {
   const visible = getFilteredProducts();
   const selectedBrand = elements.brand.value;
   const brandTitle = document.querySelector("#productGridTitle");
-  brandTitle.textContent = selectedBrand ? `${selectedBrand} shoes` : "Find your pair.";
+  brandTitle.textContent = selectedBrand ? `${selectedBrand} shoes` :
+    activeCollection === "new" ? "New Arrivals" :
+    activeCollection === "sale" ? "Shoes on Sale" :
+    activeCollection === "wishlist" ? "My Wishlist" :
+    "Featured Sneakers";
   document.querySelector("#showAllBrands").hidden = !selectedBrand;
   document.querySelectorAll("[data-brand-choice]").forEach(card => {
     const selected = card.dataset.brandChoice.toLowerCase() === selectedBrand.toLowerCase();
@@ -606,7 +616,9 @@ function setCollection(collection) {
 }
 
 function findVariant(product, size, color) {
-  return product.variants.find(variant => variant.size === Number(size) && variant.color === color);
+  return product.variants.find(variant =>
+    variant.size === Number(size) && variant.color.toLowerCase() === String(color || "").toLowerCase()
+  );
 }
 
 function openProduct(productId) {
@@ -614,62 +626,137 @@ function openProduct(productId) {
   if (!product) return;
   selectedProductId = product.id;
   selectedVariant = null;
-  const colors = [...new Set(product.variants.map(variant => variant.color))];
-  const availableSizes = [...new Set(product.variants.map(variant => variant.size))].sort((a, b) => a - b);
-  const discounted = Boolean(product.discountPrice);
+  selectedColorways = getProductColorways(product);
+  selectedColorwayIndex = 0;
+  const firstColorway = selectedColorways[0];
   elements.detail.innerHTML = `
-    <div class="product-detail-layout">
-      <div class="detail-gallery">
-        <img class="detail-main-image" id="detailMainImage" src="${escapeHtml(safeImageUrl(product.photos[0]))}" alt="${escapeHtml(product.name)} by ${escapeHtml(product.brand)}">
-        <div class="detail-thumbnails">${product.photos.map((photo, index) => `<button class="detail-thumbnail${index === 0 ? " is-active" : ""}" type="button" data-photo-index="${index}" aria-label="Show product photo ${index + 1}"><img src="${escapeHtml(safeImageUrl(photo))}" alt=""></button>`).join("")}</div>
-      </div>
-      <div class="detail-info">
-        <p class="product-brand">${escapeHtml(product.brand)} · ${escapeHtml(product.category)}</p>
+    <div class="colorway-viewer" id="colorwayViewer" style="--viewer-glow: ${escapeHtml(getColorGlow(firstColorway?.color))}">
+      <header class="colorway-viewer-heading">
+        <p class="colorway-viewer-brand">${escapeHtml(product.brand)} · ${escapeHtml(product.category)}</p>
         <h2 id="dialogProductName">${escapeHtml(product.name)}</h2>
-        <p class="product-price">${formatPrice(productPrice(product))}${discounted ? `<span class="old-price">${formatPrice(product.price)}</span>` : ""}</p>
-        <p class="detail-description">${escapeHtml(product.description)}</p>
-        <div class="detail-option"><div class="detail-option-heading"><span>Colour</span><span id="selectedColorLabel">Choose a colour</span></div><div class="color-options">${colors.map(color => `<button class="color-option" type="button" data-color="${escapeHtml(color)}">${escapeHtml(color)}</button>`).join("")}</div></div>
-        <div class="detail-option"><div class="detail-option-heading"><span>EU size</span><span id="selectedSizeLabel">Choose a size</span></div><div class="size-options">${availableSizes.map(size => `<button class="size-option" type="button" data-size="${escapeHtml(size)}" disabled>${escapeHtml(size)}</button>`).join("")}</div></div>
-        <p class="stock-message" id="stockMessage" aria-live="polite">Select a colour and size to check availability.</p>
-        <button class="button button-blue detail-add" id="detailAdd" type="button" disabled>Choose your size</button>
-      </div>
+        <p>${escapeHtml(product.description || "")}</p>
+      </header>
+      <section class="colorway-stage" id="colorwayStage" role="region" aria-label="Available shoe colours" aria-roledescription="carousel">
+        <div class="colorway-card-track">
+          ${selectedColorways.map((colorway, index) => {
+    const colorVariants = product.variants.filter(variant => variant.color.toLowerCase() === colorway.color.toLowerCase());
+    const availableSizeCount = colorVariants.filter(variant => variant.stock > 0).length;
+    const hasPhoto = Boolean(colorway.imageUrl);
+    return `<button class="colorway-card" type="button" data-color-index="${index}" aria-label="${escapeHtml(colorway.color)}, colour ${index + 1} of ${selectedColorways.length}" aria-pressed="${index === 0}">
+              <span class="colorway-card-photo${hasPhoto ? "" : " is-pending"}">
+                <img src="${escapeHtml(safeImageUrl(colorway.imageUrl))}" alt="${escapeHtml(`${product.name} in ${colorway.color}`)}" draggable="false">
+                ${hasPhoto ? "" : '<span>Real colour photo not added yet</span>'}
+              </span>
+              <span class="colorway-card-caption"><strong>${escapeHtml(colorway.color)}</strong><small>${availableSizeCount} ${availableSizeCount === 1 ? "size" : "sizes"} available</small></span>
+            </button>`;
+  }).join("")}
+        </div>
+        <button class="colorway-step colorway-previous" type="button" data-viewer-step="-1" aria-label="Previous colour">‹</button>
+        <button class="colorway-step colorway-next" type="button" data-viewer-step="1" aria-label="Next colour">›</button>
+        <p class="colorway-live" id="colorwayLive" aria-live="polite">${firstColorway ? `${escapeHtml(firstColorway.color)} · 1 of ${selectedColorways.length}` : "No colour options yet"}</p>
+      </section>
+      <section class="colorway-purchase" aria-label="Selected colour and size">
+        <div class="colorway-current"><span class="colorway-eyebrow">Selected colour</span><h3 id="selectedColorLabel">${escapeHtml(firstColorway?.color || "Unavailable")}</h3>
+          <div class="colorway-price">${formatPrice(productPrice(product))}${product.discountPrice && product.discountPrice < product.price ? `<del>${formatPrice(product.price)}</del>` : ""}</div></div>
+        <div class="colorway-size-block"><div class="colorway-size-heading"><span>Choose your EU size</span><span id="selectedSizeLabel">Select a size</span></div>
+          <div class="colorway-size-options" id="colorwaySizeOptions"></div>
+          <p class="colorway-stock" id="stockMessage" aria-live="polite">Choose a size to check availability.</p></div>
+        <button class="button button-blue detail-add" id="detailAdd" type="button" disabled>Add to bag</button>
+      </section>
     </div>`;
-  setImageFallback(elements.detail.querySelector("#detailMainImage"));
+  elements.detail.querySelectorAll(".colorway-card img").forEach(setImageFallback);
   elements.dialog.showModal();
+  document.querySelector("#closeProductDialog").focus();
   document.body.classList.add("has-panel");
+  updateColorwayViewer();
 }
 
-function updateVariantAvailability() {
-  const product = products.find(item => item.id === selectedProductId);
-  const color = elements.detail.querySelector(".color-option.is-selected")?.dataset.color;
-  const sizeButtons = elements.detail.querySelectorAll(".size-option");
-  sizeButtons.forEach(button => {
-    const variant = findVariant(product, button.dataset.size, color);
-    button.disabled = !color || !variant || variant.stock < 1;
-    button.classList.remove("is-selected");
+function getColorGlow(color) {
+  const glows = {
+    black: "rgba(57, 64, 77, .25)", white: "rgba(165, 184, 203, .26)",
+    grey: "rgba(119, 144, 166, .28)", gray: "rgba(119, 144, 166, .28)",
+    red: "rgba(234, 73, 73, .22)", blue: "rgba(0, 102, 255, .22)",
+    navy: "rgba(34, 69, 139, .25)", green: "rgba(57, 167, 107, .22)",
+    yellow: "rgba(238, 191, 55, .25)", orange: "rgba(237, 130, 45, .22)",
+    brown: "rgba(148, 97, 60, .24)", wheat: "rgba(185, 143, 89, .25)",
+    beige: "rgba(213, 192, 154, .27)", cream: "rgba(223, 208, 171, .26)",
+    pink: "rgba(228, 129, 165, .23)", purple: "rgba(143, 101, 194, .24)",
+    nude: "rgba(214, 159, 131, .24)", tan: "rgba(187, 142, 93, .24)",
+    silver: "rgba(173, 184, 197, .25)", teal: "rgba(45, 161, 168, .23)",
+    olive: "rgba(130, 143, 59, .24)", gold: "rgba(206, 164, 64, .25)",
+    burgundy: "rgba(139, 43, 66, .25)", crimson: "rgba(198, 41, 61, .24)"
+  };
+  const normalized = String(color || "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
+  return glows[normalized]
+    || Object.entries(glows).find(([name]) => normalized.includes(name))?.[1]
+    || "rgba(0, 102, 255, .18)";
+}
+
+function updateColorwayCards(dragDelta) {
+  const cards = elements.detail.querySelectorAll(".colorway-card");
+  const isMobile = window.innerWidth < 700;
+  const spacing = Math.min(window.innerWidth * (isMobile ? .59 : .38), isMobile ? 255 : 420);
+  cards.forEach((card, index) => {
+    const offset = index - selectedColorwayIndex;
+    const tilt = offset < 0 ? 17 : offset > 0 ? -17 : 0;
+    const delta = offset === 0 && viewerDrag ? dragDelta || 0 : 0;
+    const scale = offset === 0 ? 1 : Math.max(.74, 1 - Math.abs(offset) * .12);
+    card.style.transform = `translate3d(calc(-50% + ${offset * spacing + delta}px), -50%, 0) perspective(1000px) rotateY(${tilt}deg) scale(${scale})`;
+    card.style.opacity = Math.abs(offset) > 2 ? "0" : String(1 - Math.max(0, Math.abs(offset) - 1) * .28);
+    card.style.zIndex = String(10 - Math.abs(offset));
+    card.style.pointerEvents = Math.abs(offset) > 2 ? "none" : "auto";
+    card.tabIndex = Math.abs(offset) <= 1 ? 0 : -1;
+    card.setAttribute("aria-hidden", String(Math.abs(offset) > 2));
+    card.setAttribute("aria-pressed", String(offset === 0));
+    card.setAttribute("aria-current", offset === 0 ? "true" : "false");
   });
+  const previous = elements.detail.querySelector("[data-viewer-step='-1']");
+  const next = elements.detail.querySelector("[data-viewer-step='1']");
+  if (previous) previous.disabled = selectedColorwayIndex <= 0;
+  if (next) next.disabled = selectedColorwayIndex >= selectedColorways.length - 1;
+}
+
+function updateColorwayViewer() {
+  const product = products.find(item => item.id === selectedProductId);
+  const colorway = selectedColorways[selectedColorwayIndex];
+  if (!product || !colorway) return;
+  const colors = selectedColorways.length;
+  const sizeOptions = [...new Set(product.variants
+    .filter(variant => variant.color.toLowerCase() === colorway.color.toLowerCase())
+    .map(variant => variant.size))].sort((a, b) => a - b);
+  const viewer = elements.detail.querySelector("#colorwayViewer");
+  viewer.style.setProperty("--viewer-glow", getColorGlow(colorway.color));
+  elements.detail.querySelector("#selectedColorLabel").textContent = colorway.color;
+  elements.detail.querySelector("#colorwayLive").textContent = `${colorway.color} · ${selectedColorwayIndex + 1} of ${colors}`;
+  elements.detail.querySelector("#colorwaySizeOptions").innerHTML = sizeOptions.map(size => {
+    const variant = findVariant(product, size, colorway.color);
+    const soldOut = !variant || variant.stock < 1;
+    return `<button class="colorway-size${soldOut ? " is-sold-out" : ""}" type="button" data-size="${escapeHtml(size)}" ${soldOut ? "disabled" : ""} aria-label="Size ${escapeHtml(size)}${soldOut ? ", sold out" : ""}">${escapeHtml(size)}</button>`;
+  }).join("");
   selectedVariant = null;
-  elements.detail.querySelector("#selectedSizeLabel").textContent = "Choose a size";
-  elements.detail.querySelector("#stockMessage").textContent = color ? "Choose an available size." : "Select a colour and size to check availability.";
-  elements.detail.querySelector("#stockMessage").classList.remove("is-out");
+  elements.detail.querySelector("#selectedSizeLabel").textContent = "Select a size";
+  elements.detail.querySelector("#stockMessage").textContent = sizeOptions.length ? "Choose a size to check availability." : "No sizes are listed for this colour yet.";
   const addButton = elements.detail.querySelector("#detailAdd");
   addButton.disabled = true;
-  addButton.textContent = "Choose your size";
+  addButton.textContent = "Add to bag";
+  updateColorwayCards();
 }
 
-function chooseColor(color) {
-  elements.detail.querySelectorAll(".color-option").forEach(button => button.classList.toggle("is-selected", button.dataset.color === color));
-  elements.detail.querySelector("#selectedColorLabel").textContent = color;
-  updateVariantAvailability();
+function setColorwayIndex(index) {
+  const nextIndex = Math.max(0, Math.min(selectedColorways.length - 1, index));
+  if (nextIndex === selectedColorwayIndex) return;
+  selectedColorwayIndex = nextIndex;
+  selectedVariant = null;
+  updateColorwayViewer();
 }
 
 function chooseSize(size) {
   const product = products.find(item => item.id === selectedProductId);
-  const color = elements.detail.querySelector(".color-option.is-selected")?.dataset.color;
+  const color = selectedColorways[selectedColorwayIndex]?.color;
   const variant = findVariant(product, size, color);
   if (!variant || variant.stock < 1) return;
   selectedVariant = { size: Number(size), color };
-  elements.detail.querySelectorAll(".size-option").forEach(button => button.classList.toggle("is-selected", Number(button.dataset.size) === Number(size)));
+  elements.detail.querySelectorAll(".colorway-size").forEach(button => button.classList.toggle("is-selected", Number(button.dataset.size) === Number(size)));
   elements.detail.querySelector("#selectedSizeLabel").textContent = size;
   elements.detail.querySelector("#stockMessage").textContent = variant.stock === 1 ? "Only 1 left in this size and colour." : `${variant.stock} available in this size and colour.`;
   elements.detail.querySelector("#detailAdd").disabled = false;
@@ -678,18 +765,18 @@ function chooseSize(size) {
 
 function addToCart(productId, variantChoice) {
   const product = products.find(item => item.id === productId);
-  if (!product || !variantChoice) return;
+  if (!product || !variantChoice) return false;
   const variant = findVariant(product, variantChoice.size, variantChoice.color);
   if (!variant || variant.stock < 1) {
     showToast("That size and colour is sold out.");
-    return;
+    return false;
   }
   const key = `${productId}:${variant.size}:${variant.color}`;
   const existing = cart.find(item => item.key === key);
   if (existing) {
     if (existing.quantity >= variant.stock) {
       showToast(`Only ${variant.stock} available in this size and colour.`);
-      return;
+      return false;
     }
     existing.quantity += 1;
   } else {
@@ -697,6 +784,7 @@ function addToCart(productId, variantChoice) {
   }
   saveCart();
   showToast(`${product.name} added to your bag`);
+  return true;
 }
 
 function saveCart() {
@@ -726,7 +814,7 @@ function renderCart() {
     const row = document.createElement("article");
     row.className = "cart-line";
     row.innerHTML = `
-      <img src="${escapeHtml(safeImageUrl(item.product.photos[0]))}" alt="${escapeHtml(item.product.name)}" loading="lazy">
+      <img src="${escapeHtml(safeImageUrl(getProductImage(item.product, item.color)))}" alt="${escapeHtml(`${item.product.name} in ${item.color}`)}" loading="lazy">
       <div><h3>${escapeHtml(item.product.name)}</h3><p>Size ${escapeHtml(item.size)} · ${escapeHtml(item.color)}</p><span class="cart-line-price">${formatPrice(productPrice(item.product))}</span>
       <div class="quantity-control"><button type="button" data-cart-action="decrease" data-key="${escapeHtml(item.key)}" aria-label="Decrease quantity">−</button><span>${escapeHtml(item.quantity)}</span><button type="button" data-cart-action="increase" data-key="${escapeHtml(item.key)}" aria-label="Increase quantity">+</button></div></div>
       <button type="button" class="remove-item" data-cart-action="remove" data-key="${escapeHtml(item.key)}">Remove</button>`;
@@ -844,7 +932,7 @@ async function init() {
   } catch (error) {
     console.error("KICKVERSE could not load the Supabase catalog.", error);
     products = [];
-    showCatalogNotice("The live catalog could not be loaded. Check config.js, then verify schema.sql and seed.sql were run in Supabase. Open the browser console for details.", "error");
+    showCatalogNotice("The live catalog could not be loaded. Check config.js and verify schema.sql, colorways.sql, and seed.sql were run in Supabase. Open the browser console for details.", "error");
   }
   try {
     await loadCheckoutData();
@@ -924,29 +1012,68 @@ async function init() {
     if (productTrigger) openProduct(productTrigger.dataset.product);
   });
   elements.detail.addEventListener("click", event => {
-    const colorButton = event.target.closest("[data-color]");
+    const colorCard = event.target.closest("[data-color-index]");
+    const viewerStep = event.target.closest("[data-viewer-step]");
     const sizeButton = event.target.closest("[data-size]");
-    const photoButton = event.target.closest("[data-photo-index]");
-    if (colorButton) chooseColor(colorButton.dataset.color);
+    if (colorCard) setColorwayIndex(Number(colorCard.dataset.colorIndex));
+    if (viewerStep) setColorwayIndex(selectedColorwayIndex + Number(viewerStep.dataset.viewerStep));
     if (sizeButton) chooseSize(sizeButton.dataset.size);
-    if (photoButton) {
-      const product = products.find(item => item.id === selectedProductId);
-      const index = Number(photoButton.dataset.photoIndex);
-      const mainImage = elements.detail.querySelector("#detailMainImage");
-      if (product?.photos[index]) {
-        mainImage.src = safeImageUrl(product.photos[index]);
-        mainImage.alt = `${product.name}, photo ${index + 1}`;
-        elements.detail.querySelectorAll(".detail-thumbnail").forEach(button => button.classList.toggle("is-active", button === photoButton));
-      }
-    }
     if (event.target.closest("#detailAdd")) {
-      addToCart(selectedProductId, selectedVariant);
-      elements.dialog.close();
-      document.body.classList.remove("has-panel");
+      if (addToCart(selectedProductId, selectedVariant)) elements.dialog.close();
     }
   });
+  elements.detail.addEventListener("pointerdown", event => {
+    const stage = event.target.closest("#colorwayStage");
+    if (!stage || event.button > 0 || event.target.closest("[data-viewer-step]")) return;
+    viewerDrag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      deltaX: 0,
+      targetIndex: event.target.closest("[data-color-index]")
+        ? Number(event.target.closest("[data-color-index]").dataset.colorIndex)
+        : selectedColorwayIndex
+    };
+    stage.classList.add("is-dragging");
+    stage.setPointerCapture(event.pointerId);
+  });
+  elements.detail.addEventListener("pointermove", event => {
+    if (!viewerDrag || viewerDrag.pointerId !== event.pointerId) return;
+    viewerDrag.deltaX = event.clientX - viewerDrag.startX;
+    updateColorwayCards(viewerDrag.deltaX);
+  });
+  const finishViewerDrag = event => {
+    if (!viewerDrag || viewerDrag.pointerId !== event.pointerId) return;
+    const { deltaX, targetIndex } = viewerDrag;
+    elements.detail.querySelector("#colorwayStage")?.classList.remove("is-dragging");
+    viewerDrag = null;
+    if (Math.abs(deltaX) > 48) {
+      setColorwayIndex(selectedColorwayIndex + (deltaX < 0 ? 1 : -1));
+    } else if (targetIndex !== selectedColorwayIndex) {
+      setColorwayIndex(targetIndex);
+    } else {
+      updateColorwayCards();
+    }
+  };
+  elements.detail.addEventListener("pointerup", finishViewerDrag);
+  elements.detail.addEventListener("pointercancel", finishViewerDrag);
   document.querySelector("#closeProductDialog").addEventListener("click", () => elements.dialog.close());
-  elements.dialog.addEventListener("close", () => document.body.classList.remove("has-panel"));
+  elements.dialog.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      setColorwayIndex(selectedColorwayIndex + (event.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  elements.dialog.addEventListener("close", () => {
+    document.body.classList.remove("has-panel");
+    selectedProductId = null;
+    selectedVariant = null;
+    selectedColorways = [];
+    selectedColorwayIndex = 0;
+    viewerDrag = null;
+  });
+  window.addEventListener("resize", () => {
+    if (elements.dialog.open) updateColorwayCards();
+  });
 
   document.querySelector("#openCart").addEventListener("click", openCart);
   document.querySelector("#closeCart").addEventListener("click", closeCart);
@@ -1012,7 +1139,7 @@ async function init() {
       const delivery = getCheckoutDelivery() || 0;
       const total = subtotal + delivery;
       const itemLines = lines.map(item =>
-        `• ${item.product.name} — ${item.size}/${item.color} × ${item.quantity} — ${formatPrice(productPrice(item.product) * item.quantity)}`
+        `• ${item.product.name} — Colour: ${item.color} · Size: ${item.size} × ${item.quantity} — ${formatPrice(productPrice(item.product) * item.quantity)}`
       ).join("\n");
       const message = [
         "Hello KICKVERSE, I want to place an order.",
@@ -1063,7 +1190,7 @@ async function init() {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && !elements.dialog.open) {
       closeCart();
       document.querySelector(".filters").classList.remove("is-open");
       document.querySelector("#mainNav").classList.remove("is-open");

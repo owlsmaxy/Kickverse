@@ -155,7 +155,7 @@ async function loadCatalog() {
     client.from("brands").select("id,name,slug,is_active").order("name"),
     client.from("categories").select("id,name,slug,is_active").order("name"),
     client.from("products")
-      .select("id,name,brand_id,category_id,gender,price,discount_price,description,is_new,is_active,sort_order,created_at,brand:brands(name),category:categories(name),photos:product_photos(id,image_url,alt_text,sort_order),variants:product_variants(id,size,color,stock,sku)")
+      .select("id,name,brand_id,category_id,gender,price,discount_price,description,is_new,is_active,sort_order,created_at,brand:brands(name),category:categories(name),photos:product_photos(id,image_url,alt_text,sort_order),colorways:product_colorways(id,color,image_url,sort_order),variants:product_variants(id,size,color,stock,sku)")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: false })
   ]);
@@ -169,6 +169,7 @@ async function loadCatalog() {
     brand_name: product.brand?.name || "—",
     category_name: product.category?.name || "—",
     photos: (product.photos || []).slice().sort((a, b) => a.sort_order - b.sort_order),
+    colorways: (product.colorways || []).slice().sort((a, b) => a.sort_order - b.sort_order),
     variants: product.variants || []
   }));
   renderCatalog();
@@ -190,12 +191,13 @@ function renderCatalog() {
     return;
   }
   $("#catalogRows").innerHTML = products.map(product => {
-    const image = safeImageUrl(product.photos[0]?.image_url);
+    const image = safeImageUrl(product.colorways.find(colorway => colorway.image_url)?.image_url || product.photos[0]?.image_url);
     const stock = productStock(product);
+    const colorCount = new Set(product.variants.map(variant => variant.color.toLowerCase())).size;
     const visibilityClass = !product.is_active ? "is-hidden" : stock === 0 ? "is-sold-out" : "";
     const visibility = !product.is_active ? "Hidden" : stock === 0 ? "Sold out" : "Live";
     return `<tr>
-      <td><div class="admin-product-cell">${image ? `<img src="${escapeHtml(image)}" alt="">` : '<span class="admin-no-image">K.</span>'}<div><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.brand_name)} · ${product.variants.length} size/colour variants</small></div></div></td>
+      <td><div class="admin-product-cell">${image ? `<img src="${escapeHtml(image)}" alt="">` : '<span class="admin-no-image">K.</span>'}<div><strong>${escapeHtml(product.name)}</strong><small>${escapeHtml(product.brand_name)} · ${colorCount} colours</small></div></div></td>
       <td>${escapeHtml(product.category_name)}<br><span class="admin-muted">${escapeHtml(product.gender)}</span></td>
       <td class="admin-price">${formatPrice(product.discount_price || product.price)}${product.discount_price ? `<del>${formatPrice(product.price)}</del>` : ""}</td>
       <td class="stock-summary">${product.variants.length} variants<br><span class="admin-muted">${stock} total in stock</span></td>
@@ -223,10 +225,34 @@ function newVariantRow(variant) {
   row.dataset.variantId = variant?.id || "";
   row.innerHTML = `
     <label>EU size<input type="number" min="10" max="60" step="0.5" data-variant-field="size" value="${escapeHtml(variant?.size ?? "")}" required></label>
-    <label>Colour<input type="text" maxlength="60" data-variant-field="color" value="${escapeHtml(variant?.color ?? "")}" required></label>
     <label>Stock<input type="number" min="0" step="1" data-variant-field="stock" value="${escapeHtml(variant?.stock ?? 0)}" required></label>
     <label>SKU<input type="text" maxlength="120" data-variant-field="sku" value="${escapeHtml(variant?.sku ?? "")}"></label>
-    <button class="variant-remove" type="button" aria-label="Remove size and colour variant">×</button>`;
+    <button class="variant-remove" type="button" data-colorway-action="remove-size" aria-label="Remove size variant">×</button>`;
+  return row;
+}
+
+function newColorwayRow(colorway, variants) {
+  const row = document.createElement("section");
+  const imageUrl = colorway?.image_url || colorway?.imageUrl || "";
+  const photoId = `colorway-photo-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  row.className = "colorway-edit-row";
+  row.dataset.colorwayRow = "";
+  row.dataset.colorwayId = colorway?.id || "";
+  row.dataset.imageUrl = imageUrl;
+  row.innerHTML = `
+    <div class="colorway-edit-heading">
+      <label>Colour name<input type="text" maxlength="60" data-colorway-name value="${escapeHtml(colorway?.color || "")}" placeholder="e.g. Black" required></label>
+      <div class="colorway-photo-control">
+        <label class="button button-soft upload-button" for="${photoId}">＋ ${imageUrl ? "Replace colour photo" : "Upload real colour photo"}<input id="${photoId}" type="file" accept="image/jpeg,image/png,image/webp" data-colorway-photo></label>
+        <div class="colorway-photo-preview" data-colorway-photo-preview>${safeImageUrl(imageUrl) ? `<img src="${escapeHtml(safeImageUrl(imageUrl))}" alt="Colour photo preview">` : '<span>Photo required</span>'}</div>
+      </div>
+      <button class="variant-remove colorway-remove" type="button" data-colorway-action="remove-color" aria-label="Remove this colour">×</button>
+    </div>
+    <div class="variant-editor" data-colorway-variants></div>
+    <button class="button button-soft colorway-add-size" type="button" data-colorway-action="add-size">＋ Add size</button>`;
+  const variantList = row.querySelector("[data-colorway-variants]");
+  variantList.replaceChildren(...variants.map(newVariantRow));
+  if (!variants.length) variantList.append(newVariantRow());
   return row;
 }
 
@@ -261,32 +287,64 @@ function openProductEditor(product) {
   state.pendingPhotoFiles.forEach(file => URL.revokeObjectURL(file.preview));
   state.pendingPhotoFiles = [];
   $("#productPhotos").value = "";
-  $("#variantEditor").replaceChildren(...(product?.variants || []).map(newVariantRow));
-  if (!product) $("#variantEditor").append(newVariantRow());
+  const existingColorways = new Map((product?.colorways || []).map(colorway => [colorway.color.toLowerCase(), colorway]));
+  const variantGroups = new Map();
+  (product?.variants || []).forEach(variant => {
+    const key = variant.color.toLowerCase();
+    if (!variantGroups.has(key)) variantGroups.set(key, { color: variant.color, variants: [] });
+    variantGroups.get(key).variants.push(variant);
+  });
+  const groups = [...variantGroups.values()].map((group, index) => {
+    const colorway = existingColorways.get(group.color.toLowerCase()) || { color: group.color };
+    if (!colorway.image_url && variantGroups.size === 1 && product?.photos?.[0]?.image_url) {
+      colorway.image_url = product.photos[0].image_url;
+    }
+    return { colorway, variants: group.variants, order: colorway.sort_order ?? index };
+  }).sort((a, b) => a.order - b.order)
+    .map(group => newColorwayRow(group.colorway, group.variants));
+  if (!groups.length) groups.push(newColorwayRow(null, []));
+  $("#colorwayEditor").replaceChildren(...groups);
   renderPhotoDraft();
   setFormMessage("#productMessage", "");
   $("#productDialog").showModal();
 }
 
-function collectVariantRows() {
-  const variants = $$("#variantEditor [data-variant-row]").map(row => ({
-    id: row.dataset.variantId || null,
-    size: Number(row.querySelector('[data-variant-field="size"]').value),
-    color: row.querySelector('[data-variant-field="color"]').value.trim(),
-    stock: Number(row.querySelector('[data-variant-field="stock"]').value),
-    sku: row.querySelector('[data-variant-field="sku"]').value.trim() || null
+function collectColorwayRows() {
+  const rows = $$("#colorwayEditor [data-colorway-row]").map((row, sortOrder) => ({
+    id: row.dataset.colorwayId || null,
+    element: row,
+    color: row.querySelector("[data-colorway-name]").value.trim(),
+    imageUrl: row.dataset.imageUrl || "",
+    file: row.querySelector("[data-colorway-photo]").files[0] || null,
+    sortOrder,
+    variants: [...row.querySelectorAll("[data-variant-row]")].map(variantRow => ({
+      id: variantRow.dataset.variantId || null,
+      size: Number(variantRow.querySelector('[data-variant-field="size"]').value),
+      stock: Number(variantRow.querySelector('[data-variant-field="stock"]').value),
+      sku: variantRow.querySelector('[data-variant-field="sku"]').value.trim() || null,
+      element: variantRow
+    }))
   }));
-  if (!variants.length) throw new Error("Add at least one size and colour variant.");
+  if (!rows.length) throw new Error("Add at least one colour.");
   const unique = new Set();
-  for (const variant of variants) {
-    if (!Number.isFinite(variant.size) || variant.size < 10 || variant.size > 60) throw new Error("Variant size must be from 10 to 60.");
-    if (!variant.color) throw new Error("Every variant needs a colour.");
-    if (!Number.isInteger(variant.stock) || variant.stock < 0) throw new Error("Variant stock must be a whole number of zero or more.");
-    const key = `${variant.size}:${variant.color.toLowerCase()}`;
-    if (unique.has(key)) throw new Error("A size and colour combination can only be listed once per product.");
-    unique.add(key);
+  const allVariants = [];
+  for (const row of rows) {
+    if (!row.color) throw new Error("Every colour needs a name.");
+    const colorKey = row.color.toLowerCase();
+    if (unique.has(`color:${colorKey}`)) throw new Error("Colour names must be unique for each product.");
+    unique.add(`color:${colorKey}`);
+    if (!row.variants.length) throw new Error(`Add at least one size for ${row.color}.`);
+    if (!row.imageUrl && !row.file) throw new Error(`Upload a real, unfiltered photo for ${row.color}.`);
+    for (const variant of row.variants) {
+      if (!Number.isFinite(variant.size) || variant.size < 10 || variant.size > 60) throw new Error("Variant size must be from 10 to 60.");
+      if (!Number.isInteger(variant.stock) || variant.stock < 0) throw new Error("Variant stock must be a whole number of zero or more.");
+      const key = `size:${variant.size}:${colorKey}`;
+      if (unique.has(key)) throw new Error("A size and colour combination can only be listed once per product.");
+      unique.add(key);
+      allVariants.push({ ...variant, color: row.color });
+    }
   }
-  return variants;
+  return { colorways: rows, variants: allVariants };
 }
 
 async function saveVariants(productId, variants) {
@@ -301,21 +359,99 @@ async function saveVariants(productId, variants) {
     }).eq("id", variant.id).eq("product_id", productId);
     if (error) throw error;
     const savedVariant = existing.find(item => item.id === variant.id);
-    if (savedVariant) Object.assign(savedVariant, variant);
+    if (savedVariant) Object.assign(savedVariant, {
+      size: variant.size, color: variant.color, stock: variant.stock, sku: variant.sku
+    });
   }
-  const newVariants = variants.filter(item => !item.id).map(variant => ({
-    product_id: productId, size: variant.size, color: variant.color, stock: variant.stock, sku: variant.sku
-  }));
+  const newVariants = variants.filter(item => !item.id);
   if (newVariants.length) {
-    const { data, error } = await client.from("product_variants").insert(newVariants).select("id,size,color,stock,sku");
+    const { data, error } = await client.from("product_variants").insert(newVariants.map(variant => ({
+      product_id: productId, size: variant.size, color: variant.color, stock: variant.stock, sku: variant.sku
+    }))).select("id,size,color,stock,sku");
     if (error) throw error;
-    if (product) product.variants.push(...data);
+    data.forEach((saved, index) => {
+      newVariants[index].element.dataset.variantId = saved.id;
+      if (product) product.variants.push(saved);
+    });
   }
   const removedIds = originalIds.filter(id => !retainedIds.has(id));
   if (removedIds.length) {
     const { error } = await client.from("product_variants").delete().in("id", removedIds).eq("product_id", productId);
     if (error) throw error;
     if (product) product.variants = product.variants.filter(variant => !removedIds.includes(variant.id));
+  }
+}
+
+async function saveColorways(productId, colorways) {
+  const client = getClient();
+  const product = state.products.find(item => item.id === productId);
+  const existing = product?.colorways || [];
+  const retainedIds = new Set(colorways.filter(colorway => colorway.id).map(colorway => colorway.id));
+  const oldPathsToRemove = [];
+  const savedColorways = [];
+
+  for (const colorway of colorways) {
+    let imageUrl = colorway.imageUrl;
+    let uploadedPath = null;
+    if (colorway.file) {
+      const file = colorway.file;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error(`${file.name}: use JPG, PNG or WebP for a colour photo.`);
+      if (file.size > 8 * 1024 * 1024) throw new Error(`${file.name}: colour photo must be 8 MB or smaller.`);
+      const id = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${colorway.sortOrder}`;
+      const safeName = file.name.replace(/[^\w.-]+/g, "-").slice(-100) || "colorway-photo";
+      uploadedPath = `${productId}/colorways/${id}-${safeName}`;
+      const { error: uploadError } = await client.storage.from("kickverse-product-images").upload(uploadedPath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+      if (uploadError) throw uploadError;
+      imageUrl = client.storage.from("kickverse-product-images").getPublicUrl(uploadedPath).data.publicUrl;
+    }
+
+    const payload = {
+      product_id: productId,
+      color: colorway.color,
+      image_url: imageUrl,
+      sort_order: colorway.sortOrder
+    };
+    const result = colorway.id
+      ? await client.from("product_colorways").update(payload).eq("id", colorway.id).eq("product_id", productId).select("id,color,image_url,sort_order").single()
+      : await client.from("product_colorways").insert(payload).select("id,color,image_url,sort_order").single();
+    if (result.error) {
+      if (uploadedPath) {
+        const { error: cleanupError } = await client.storage.from("kickverse-product-images").remove([uploadedPath]);
+        if (cleanupError) console.error("Could not remove uploaded colour photo after its record failed.", cleanupError);
+      }
+      throw result.error;
+    }
+    colorway.element.dataset.colorwayId = result.data.id;
+    colorway.element.dataset.imageUrl = result.data.image_url || "";
+    const photoInput = colorway.element.querySelector("[data-colorway-photo]");
+    if (photoInput) photoInput.value = "";
+    const previous = existing.find(item => item.id === colorway.id);
+    if (previous?.image_url && previous.image_url !== imageUrl) {
+      const oldPath = managedStoragePath(previous.image_url);
+      if (oldPath) oldPathsToRemove.push(oldPath);
+    }
+    savedColorways.push(result.data);
+  }
+
+  const removed = existing.filter(colorway => !retainedIds.has(colorway.id));
+  if (removed.length) {
+    const { error } = await client.from("product_colorways").delete()
+      .in("id", removed.map(colorway => colorway.id))
+      .eq("product_id", productId);
+    if (error) throw error;
+    removed.forEach(colorway => {
+      const path = managedStoragePath(colorway.image_url);
+      if (path) oldPathsToRemove.push(path);
+    });
+  }
+
+  if (product) product.colorways = savedColorways;
+  if (oldPathsToRemove.length) {
+    const { error } = await client.storage.from("kickverse-product-images").remove([...new Set(oldPathsToRemove)]);
+    if (error) throw new Error(`Colour data was saved, but old colour photos could not be removed from Storage: ${error.message}`);
   }
 }
 
@@ -385,7 +521,7 @@ async function saveProduct(event) {
   saveButton.disabled = true;
   setFormMessage("#productMessage", "");
   try {
-    const variants = collectVariantRows();
+    const { colorways, variants } = collectColorwayRows();
     const name = $("#productName").value.trim();
     const price = Number($("#productPrice").value);
     const discountValue = $("#productDiscount").value.trim();
@@ -420,7 +556,10 @@ async function saveProduct(event) {
       savedProductId = data.id;
     }
 
+    $("#productId").value = savedProductId;
+    await loadCatalog();
     await saveVariants(savedProductId, variants);
+    await saveColorways(savedProductId, colorways);
     await loadCatalog();
     state.editingPhotos = state.products.find(item => item.id === savedProductId)?.photos.slice() || [];
     await removePhotoRows(state.removedPhotos);
@@ -953,10 +1092,42 @@ function bindEvents() {
     if (button.dataset.productAction === "delete") deleteProduct(button.dataset.productId);
   });
   $("#productForm").addEventListener("submit", saveProduct);
-  $("#addVariantButton").addEventListener("click", () => $("#variantEditor").append(newVariantRow()));
-  $("#variantEditor").addEventListener("click", event => {
-    const removeButton = event.target.closest(".variant-remove");
-    if (removeButton) removeButton.closest("[data-variant-row]").remove();
+  $("#addColorwayButton").addEventListener("click", () => {
+    const row = newColorwayRow(null, []);
+    $("#colorwayEditor").append(row);
+    row.querySelector("[data-colorway-name]").focus();
+  });
+  $("#colorwayEditor").addEventListener("click", event => {
+    const button = event.target.closest("[data-colorway-action]");
+    if (!button) return;
+    const colorwayRow = button.closest("[data-colorway-row]");
+    if (button.dataset.colorwayAction === "add-size") colorwayRow.querySelector("[data-colorway-variants]").append(newVariantRow());
+    if (button.dataset.colorwayAction === "remove-size") button.closest("[data-variant-row]").remove();
+    if (button.dataset.colorwayAction === "remove-color") {
+      if (colorwayRow.dataset.previewUrl) URL.revokeObjectURL(colorwayRow.dataset.previewUrl);
+      colorwayRow.remove();
+    }
+  });
+  $("#colorwayEditor").addEventListener("change", event => {
+    const input = event.target.closest("[data-colorway-photo]");
+    const file = input?.files[0];
+    if (!input || !file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      input.value = "";
+      setFormMessage("#productMessage", "Colour photos must be JPG, PNG or WebP.", true);
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      input.value = "";
+      setFormMessage("#productMessage", "Colour photos must be 8 MB or smaller.", true);
+      return;
+    }
+    const row = input.closest("[data-colorway-row]");
+    if (row.dataset.previewUrl) URL.revokeObjectURL(row.dataset.previewUrl);
+    row.dataset.previewUrl = URL.createObjectURL(file);
+    row.querySelector("[data-colorway-photo-preview]").innerHTML = `<img src="${escapeHtml(row.dataset.previewUrl)}" alt="Selected colour photo preview">`;
+    input.closest("label").firstChild.textContent = "＋ Replace colour photo";
+    setFormMessage("#productMessage", "");
   });
   $("#productPhotos").addEventListener("change", event => {
     const files = [...event.target.files];
@@ -977,6 +1148,12 @@ function bindEvents() {
       if (removed) URL.revokeObjectURL(removed.preview);
       renderPhotoDraft();
     }
+  });
+  $("#productDialog").addEventListener("close", () => {
+    $$("#colorwayEditor [data-preview-url]").forEach(row => {
+      URL.revokeObjectURL(row.dataset.previewUrl);
+      delete row.dataset.previewUrl;
+    });
   });
 
   $$("[data-close-dialog]").forEach(button => button.addEventListener("click", () => {

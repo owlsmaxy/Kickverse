@@ -53,53 +53,24 @@ on conflict (id) do update set
   is_active = true,
   sort_order = excluded.sort_order;
 
+delete from public.product_photos
+where product_id in (
+  'air-motion-01', 'court-low-classic', 'cloud-runner', 'heritage-high',
+  'city-leather', 'trail-ground', 'everyday-slide', 'studio-heel', 'junior-sprint'
+)
+and (image_url like '%&sat=%' or image_url like '%&hue=%');
+
 with catalog(product_id, image_urls) as (
   values
-  ('air-motion-01', array[
-    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75&sat=-35',
-    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=75&hue=40'
-  ]),
-  ('court-low-classic', array[
-    'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75&sat=-25',
-    'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=700&q=75&hue=30'
-  ]),
-  ('cloud-runner', array[
-    'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=75&sat=-25',
-    'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=75&hue=30'
-  ]),
-  ('heritage-high', array[
-    'https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=75&sat=-30',
-    'https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=75&hue=25'
-  ]),
-  ('city-leather', array[
-    'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=75&sat=-25',
-    'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=75&hue=20'
-  ]),
-  ('trail-ground', array[
-    'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=700&q=75&sat=-25',
-    'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=700&q=75&hue=20'
-  ]),
-  ('everyday-slide', array[
-    'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=75&sat=-30',
-    'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=75&hue=25'
-  ]),
-  ('studio-heel', array[
-    'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=75&sat=-25',
-    'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=75&hue=25'
-  ]),
-  ('junior-sprint', array[
-    'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=82',
-    'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=75&sat=-25',
-    'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=700&q=75&hue=25'
-  ])
+  ('air-motion-01', array['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82']),
+  ('court-low-classic', array['https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=82']),
+  ('cloud-runner', array['https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=82']),
+  ('heritage-high', array['https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=82']),
+  ('city-leather', array['https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=82']),
+  ('trail-ground', array['https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=900&q=82']),
+  ('everyday-slide', array['https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=82']),
+  ('studio-heel', array['https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=82']),
+  ('junior-sprint', array['https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=900&q=82'])
 )
 insert into public.product_photos (product_id, image_url, alt_text, sort_order)
 select catalog.product_id, photo.image_url, 'KICKVERSE product photo', photo.position::integer
@@ -107,6 +78,15 @@ from catalog
 cross join lateral unnest(catalog.image_urls) with ordinality as photo(image_url, position)
 on conflict (product_id, sort_order) do update
 set image_url = excluded.image_url, alt_text = excluded.alt_text;
+
+insert into public.product_colorways (product_id, color, image_url, sort_order)
+values (
+  'air-motion-01',
+  'Red',
+  'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=82',
+  0
+)
+on conflict do nothing;
 
 insert into public.product_variants (product_id, size, color, stock)
 values

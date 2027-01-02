@@ -447,6 +447,27 @@ body.admin-body .county-table input[type="checkbox"],
 body.admin-body .check-field input,
 body.admin-body .meta-active input { accent-color: #ef4322; }
 
+.colorway-editor { display: flex; flex-direction: column; gap: 12px; }
+.colorway-edit-row { padding: 14px; border: 1px solid #e3e6ec; background: #fafbfd; }
+.colorway-edit-heading { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(230px, 1.4fr) 38px; gap: 10px; align-items: end; }
+.colorway-edit-heading > label { display: flex; flex-direction: column; gap: 5px; color: #777b83; font-size: var(--type-xs); }
+.colorway-edit-heading input[type="text"] { width: 100%; min-width: 0; height: 38px; padding: 0 8px; border: 1px solid #dfe1e6; border-radius: 2px; font-size: var(--type-xs); }
+.colorway-photo-control { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.colorway-photo-control .upload-button { min-width: 0; padding: 0 10px; font-size: var(--type-xs); }
+.colorway-photo-preview { display: grid; flex: 0 0 68px; width: 68px; height: 58px; place-items: center; overflow: hidden; border: 1px solid #e2e6ed; background: #fff; color: #8a909a; font-size: 10px; text-align: center; }
+.colorway-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.colorway-remove { width: 38px; }
+.colorway-edit-row .variant-editor { margin-top: 11px; }
+.colorway-edit-row .variant-row { grid-template-columns: 1fr 1fr 1.2fr 38px; }
+.colorway-add-size { min-height: 34px; margin-top: 8px; padding: 0 10px; font-size: var(--type-xs); }
+
 @media (max-width: 700px) {
   body.admin-body .admin-sidebar { border-bottom-color: #e4dfda; }
+  .colorway-edit-heading { grid-template-columns: minmax(0, 1fr) 38px; }
+  .colorway-edit-heading > label { grid-column: 1; }
+  .colorway-photo-control { grid-column: 1; }
+  .colorway-remove { grid-column: 2; grid-row: 1; }
+  .colorway-edit-row .variant-row { grid-template-columns: repeat(2, minmax(0, 1fr)) 38px; }
+  .colorway-edit-row .variant-row label:nth-child(3) { grid-column: 1 / 3; }
+  .colorway-edit-row .variant-row .variant-remove { grid-column: 3; grid-row: 1 / 3; }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#06142a">
   <meta name="description" content="Discover quality sneakers from popular global brands at KICKVERSE. Find your next pair and order across Kenya.">
   <title>KICKVERSE — Step Into Your Next Icon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +17,13 @@
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <span>Delivery across Kenya.</span>
+      <span class="topbar-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg> Delivery across Kenya · Find your next pair</span>
       <span class="topbar-actions">
-        <a data-whatsapp-link href="https://wa.me/254142914469">Order on WhatsApp</a>
-        <i aria-hidden="true"></i>
         <a data-track-order-link href="https://wa.me/254142914469">Track Your Order</a>
+        <i aria-hidden="true"></i>
+        <a href="#contact">Help</a>
+        <i aria-hidden="true"></i>
+        <a href="#contact">Contact</a>
       </span>
     </div>
   </div>
@@ -39,7 +41,7 @@
     </button>
     <a class="brand-lockup" href="#" aria-label="KICKVERSE home">
       <img class="kickverse-mark" src="images/kickverse-mark.png" alt="">
-      <span class="brand-copy"><span class="brand-name">KICKVERSE</span><span class="brand-tagline">Shoes for every move</span></span>
+      <span class="brand-copy"><span class="brand-name"><span>KICK</span><span class="brand-blue">VERSE</span></span></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="#" class="is-current"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path></svg>Home</a>
@@ -77,9 +79,9 @@
         <div class="hero-hours"><span class="status-dot" id="shopStatusDot" aria-hidden="true"></span><span id="shopStatus" role="status">Shop hours loading…</span></div>
         <p class="hero-badge"><span aria-hidden="true"></span> The KICKVERSE edit</p>
         <h1 id="heroTitle"><span>Unleash your</span><em>sole power.</em></h1>
-        <p class="hero-description">Explore quality sneakers from popular global brands. Find your next pair by size, colour and style, then order across Kenya.</p>
+        <p class="hero-description">Iconic sneakers. Unmatched style. All in one place.</p>
         <div class="hero-actions">
-          <a class="button button-blue" href="#shop">SHOP NOW <span aria-hidden="true">↗</span></a>
+          <a class="button button-blue" href="#shop">Shop Now <span aria-hidden="true">↗</span></a>
           <a class="button button-outline" href="#brands" data-show-all-brands>EXPLORE BRANDS</a>
         </div>
         <div class="hero-benefits">
@@ -101,9 +103,10 @@
       </div>
       <div class="hero-visual">
         <div class="hero-image-wrap">
-          <img id="heroProductImage" src="images/kickverse-hero-reference.jpg" alt="Black high-top sneaker with red accents against orange sparks" width="600" height="480" fetchpriority="high" loading="eager" decoding="async">
+          <img id="heroProductImage" src="images/kickverse-hero.jpg" alt="High-top sneakers on a dark court" width="1400" height="800" fetchpriority="high" loading="eager" decoding="async">
         </div>
       </div>
+      <p class="hero-side-tagline" aria-hidden="true">Step Up.<br>Stand Out.<span></span></p>
     </section>
 
     <section class="brands-section section-pad" id="brands" aria-labelledby="brandsTitle">
@@ -124,7 +127,10 @@
     </section>
 
     <section class="benefit-ribbon" aria-label="KICKVERSE benefits">
-      <span>Made for your everyday</span><i aria-hidden="true">✦</i><span>Delivery across Kenya</span><i aria-hidden="true">✦</i><span>Shop your way</span><i aria-hidden="true">✦</i><span>Move with confidence</span>
+      <div class="benefit-item"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.8 11.5 11 14 6.2-2.5 11-7 11-14V7L16 3Z"></path><path d="m11 16 3.5 3.5L21 13"></path></svg><span><strong>Secure Payments</strong><small>Shop with confidence</small></span></div>
+      <div class="benefit-item"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 9h17v13H2zM19 13h6l5 5v4H19z"></path><circle cx="8" cy="24" r="3"></circle><circle cx="25" cy="24" r="3"></circle><path d="M4 5h12M1 2h10"></path></svg><span><strong>Fast Delivery</strong><small>Across Kenya</small></span></div>
+      <div class="benefit-item"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17v-2a11 11 0 0 1 22 0v2"></path><path d="M5 16H2v8h7v-8H5Zm22 0h3v8h-7v-8h4Zm-7 9a5 5 0 0 1-5 4h-2"></path></svg><span><strong>24/7 Support</strong><small>We're here to help</small></span></div>
+      <div class="benefit-item"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 12a12 12 0 0 0-21-4L3 11"></path><path d="M3 5v6h6M5 20a12 12 0 0 0 21 4l3-3"></path><path d="M29 27v-6h-6"></path></svg><span><strong>Easy Returns</strong><small>Hassle-free policy</small></span></div>
     </section>
 
     <section class="category-section section-pad" id="categories">
@@ -152,7 +158,7 @@
 
     <section class="shop-section section-pad" id="shop">
       <div class="section-heading">
-        <div><p class="eyebrow">The full KICKVERSE collection</p><h2 id="productGridTitle">Find your <em>pair.</em></h2><button class="show-all-brands" id="showAllBrands" type="button" hidden>Show all</button></div>
+        <div><p class="eyebrow">Top picks from our collection</p><h2 id="productGridTitle">Featured Sneakers</h2><button class="show-all-brands" id="showAllBrands" type="button" hidden>Show all</button></div>
         <button class="text-button" id="clearFilters" type="button">Clear filters <span aria-hidden="true">↗</span></button>
       </div>
       <label class="shop-search" for="shopSearchInput"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="shopSearchInput" type="search" placeholder="Search by shoe or brand..." autocomplete="off"></label>
@@ -227,7 +233,7 @@
 
   <footer class="site-footer">
     <div class="footer-main">
-      <div class="footer-brand"><a class="brand-lockup footer-brand-lockup" href="#" aria-label="KICKVERSE home"><img class="kickverse-mark" src="images/kickverse-mark.png" alt=""><span class="brand-copy"><span class="brand-name">KICKVERSE</span><span class="brand-tagline">Shoes for every move</span></span></a><p>Find your next pair.</p></div>
+      <div class="footer-brand"><a class="brand-lockup footer-brand-lockup" href="#" aria-label="KICKVERSE home"><img class="kickverse-mark" src="images/kickverse-mark.png" alt=""><span class="brand-copy"><span class="brand-name"><span>KICK</span><span class="brand-blue">VERSE</span></span><span class="brand-tagline">Shoes for every move</span></span></a><p>Find your next pair.</p></div>
       <div class="footer-links"><h3>Quick links</h3><a href="#">Home</a><a href="#shop">Shop all shoes</a><a href="#categories">Categories</a><a href="#about">About Us</a></div>
       <div class="footer-links"><h3>Contact</h3><span>Online shop · Delivery across Kenya</span><span id="footerShopStatus">Shop hours: 9am–9pm EAT</span><a data-contact-phone href="tel:0142914469">0142914469</a><a data-whatsapp-link href="https://wa.me/254142914469">Order on WhatsApp</a><a href="admin.html">Admin sign in</a></div>
       <div class="footer-news"><p class="eyebrow">Good things, occasionally</p><h3>Stay in the loop.</h3><p>New drops, fresh fits and exclusive offers.</p><form id="newsletterForm"><label class="visually-hidden" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Your email address" required><button type="submit" aria-label="Sign up">↗</button></form><p id="newsletterMessage" class="newsletter-message" aria-live="polite"></p></div>

@@ -52,6 +52,19 @@ create table if not exists public.product_photos (
   constraint product_photos_order_unique unique (product_id, sort_order)
 );
 
+create table if not exists public.product_colorways (
+  id uuid primary key default gen_random_uuid(),
+  product_id text not null references public.products(id) on delete cascade,
+  color text not null,
+  image_url text,
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  constraint product_colorways_color_not_blank check (length(btrim(color)) > 0),
+  constraint product_colorways_url_not_blank check (
+    image_url is null or length(btrim(image_url)) > 0
+  )
+);
+
 create table if not exists public.product_variants (
   id uuid primary key default gen_random_uuid(),
   product_id text not null references public.products(id) on delete cascade,
@@ -65,6 +78,8 @@ create table if not exists public.product_variants (
 
 create unique index if not exists product_variants_product_size_color_key
   on public.product_variants (product_id, size, lower(color));
+create unique index if not exists product_colorways_product_color_key
+  on public.product_colorways (product_id, lower(color));
 
 create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -180,6 +195,7 @@ alter table public.brands enable row level security;
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.product_photos enable row level security;
+alter table public.product_colorways enable row level security;
 alter table public.product_variants enable row level security;
 alter table public.admin_users enable row level security;
 alter table public.delivery_zones enable row level security;
@@ -231,6 +247,22 @@ using (
 drop policy if exists "Admins manage product photos" on public.product_photos;
 create policy "Admins manage product photos"
 on public.product_photos for all to authenticated
+using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "Public can read colorways for active products" on public.product_colorways;
+create policy "Public can read colorways for active products"
+on public.product_colorways for select to anon, authenticated
+using (
+  public.is_admin()
+  or exists (
+    select 1 from public.products
+    where products.id = product_colorways.product_id and products.is_active
+  )
+);
+
+drop policy if exists "Admins manage product colorways" on public.product_colorways;
+create policy "Admins manage product colorways"
+on public.product_colorways for all to authenticated
 using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Public can read variants for active products" on public.product_variants;
@@ -285,10 +317,10 @@ on public.order_items for select to authenticated
 using (public.is_admin());
 
 grant select on public.brands, public.categories, public.products,
-  public.product_photos, public.product_variants, public.delivery_zones,
+  public.product_photos, public.product_colorways, public.product_variants, public.delivery_zones,
   public.site_settings to anon, authenticated;
 grant insert, update, delete on public.brands, public.categories, public.products,
-  public.product_photos, public.product_variants, public.delivery_zones,
+  public.product_photos, public.product_colorways, public.product_variants, public.delivery_zones,
   public.site_settings to authenticated;
 grant select on public.admin_users, public.orders, public.order_items to authenticated;
 
